@@ -24,6 +24,11 @@
     were added after N1-N27 had been cited, so they sit beside the
     negatives they pair with rather than in the order of their numbers.
     The positive controls restate the files' claims independently.
+    CORRECTION (rocq-prover/rocq#22721): with the universes of that Rocq
+    change N3, N7, N11-N13, N17-N22, N24 and N28-N34 are accepted and are
+    kept without [Fail], each marked at its command; the refusals this
+    header quotes for them are those measured before it, and so are the
+    pins of "both sides" of N7, N19 and N20.
 
     THE IMPORT LIST, measured by comparing [Require] lines with comments
     stripped.  First Instance/Mod/Watts.v's fifty-five lines verbatim and
@@ -138,12 +143,20 @@
     "cannot unify" cone-type alternative.  N15 stays positive at its
     original levels.  No historical positive-wrapper, binder-instrument
     or constant census is repeated by this stripped-error measurement.
+    CORRECTION (rocq-prover/rocq#22721): with the universes of that Rocq
+    change nineteen of those thirty-four are accepted (N3, N7, N11-N13,
+    N17-N22, N24 and N28-N34) and are no longer [Fail] commands; fifteen
+    remain (grep -c '^Fail' of this file).  The measurements of this
+    paragraph were not re-measured for the fifteen under that change.
 
     KINDS.  Thirty-four refutations (previously thirty-five), counted as
     lines opening with [Fail]: NAME-ABSENCE (the instrument), INSTANCE (N1),
     CONVERSION (N2, N16, N21-N23, N26, N27, N31-N34), TYPING (N10), BINDER
     (N5, N12, N13) and UNIVERSE (N3, N4, N6-N9, N11, N14, N17-N20,
-    N24, N25, N28-N30): one, one, eleven, one, three and seventeen.  N9's refusal is a sort's ("Type" is not a subtype
+    N24, N25, N28-N30): one, one, eleven, one, three and seventeen
+    (CORRECTION: N24 is accepted since the universes of
+    rocq-prover/rocq#22721 and is no longer a refutation; see its
+    paragraph under Instance/Mod/Watts/Unconditional.v).  N9's refusal is a sort's ("Type" is not a subtype
     of "Prop") and is counted UNIVERSE.  BINDER means refused for the
     command's own binder or argument list: N5 whatever its body, N12 and
     N13 because a closed universe list does not name universes their
@@ -155,7 +168,14 @@
     errors.  And BINDER for N12 and N13 means the closed universe list, not
     the argument list: their binder instruments are accepted, and the
     universes each error reports unbound are located at subterms of its
-    body.
+    body.  CORRECTION (rocq-prover/rocq#22721): besides N24, N3, N7,
+    N11-N13, N17-N22 and N28-N34 are accepted since the universes of
+    rocq-prover/rocq#22721 and are no longer refutations.  Fifteen lines
+    open with [Fail] (grep -c '^Fail' of this file): NAME-ABSENCE (the
+    instrument), INSTANCE (N1), CONVERSION (N2, N16, N23, N26, N27),
+    TYPING (N10), BINDER (N5) and UNIVERSE (N4, N6, N8, N9, N14, N25):
+    one, one, five, one, one and six.  Of the three groups read by cause,
+    only N9 and N10 are still refused.
 
     LABELS.  The pins carry the N-numbers of this file; #454's builders
     and reviews measured them under other names, recorded here so that
@@ -215,6 +235,9 @@
       The term "R" has type "RingObject@{ra rc rp}" while it is expected to
       have type "RingObject@{<1> <1> <1>}" (universe inconsistency: Cannot
       enforce rc = ra because rc < ra).
+    CORRECTION (rocq-prover/rocq#22721): that refusal of N3 is the
+    state before rocq-prover/rocq#22721; with its universes N3 is accepted
+    and is no longer a [Fail] command.
 
     ** Instance/Mod/Cogenerator.v
 
@@ -280,6 +303,9 @@
       (universe inconsistency: Cannot enforce x = w because x < w),
     and N28 at [w < x], with the same text but its clause, "Cannot enforce
     x = w because w < x".
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N7 and N28 are
+    accepted and are no longer [Fail] commands.
 
     N9 (UNIVERSE), N10 (TYPING).  Where [U] is spent.  [pim_fn]'s body is
     accepted with [U] ([p454_pim_fn_U]); N9, the truncation applied to the
@@ -305,7 +331,9 @@
     whose list also names stdlib bounds that a binder cannot declare, so
     that form is refused at [RingObject@{c c c}] too (the header says so)
     and is not restated; N11's extensible binder is the discriminating
-    form.
+    form.  CORRECTION (rocq-prover/rocq#22721): that refusal of N11
+    is the state before rocq-prover/rocq#22721; with its universes N11 is
+    accepted and is no longer a [Fail] command.
 
     N12, N13 (BINDER).  A closed universe list works for (2)'s record
     ([p454_wp_record_closed], exactly the five named universes).  For
@@ -317,6 +345,9 @@
     one term, formed under an extensible list ([p454_cwp_up_unfolded]),
     N13 is refused with the same text, the two located at
     [rmod_prop_surjective_epic] and at [rmod_epic_surjective].
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N12 and N13 are
+    accepted under their closed lists and are no longer [Fail] commands.
 
     ** Instance/Mod/Colimit.v
 
@@ -367,6 +398,9 @@
     N18 peels it to [RModop_Cogenerator], formed at [RingObject@{c c c}]
     ([p454_rmodop_cog_ccc]) and refused at [c < a] with the same text; N11
     peels it once more, to [Ring_RMod].
+    CORRECTION (rocq-prover/rocq#22721): the refusals of N17 and
+    N18 are the state before rocq-prover/rocq#22721; with its universes
+    both are accepted and are no longer [Fail] commands, and so is N11.
 
     N19, N29 (UNIVERSE).  The Sets level of the text form is the
     continuity hypothesis's auxiliary universe pa ([p454_sets_ccc]); with
@@ -381,6 +415,9 @@
       ◯ T)" (universe inconsistency: Cannot enforce pa = s because pa < s).
     N29, at [s < pa], is refused with the same text but its clause,
     "Cannot enforce pa = s because s < pa".
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N19 and N29 are
+    accepted and are no longer [Fail] commands.
 
     N20, N30 (UNIVERSE).  The witness's intermediate [Ab] sits at RMod's
     object universe o.  The header measures that on the continuity of the
@@ -396,6 +433,9 @@
       enforce m = o because o < m).
     N30, at [m < o], is refused with the same text but its clause,
     "Cannot enforce m = o because m < o".
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N20 and N30 are
+    accepted and are no longer [Fail] commands.
 
     N31, N32 (CONVERSION).  The header's own form of that measurement:
     [HomAbForget_continuous]'s body, [continuous_compose] of that first
@@ -419,6 +459,9 @@
     whose parenthetical the header quotes.  With m left free the same
     definition is accepted and its [About] reads "o = m" (measured in a
     scratch file with this file's import list).
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N31 and N32 are
+    accepted and are no longer [Fail] commands.
 
     N21, N22 (CONVERSION).  [HomAbForget_continuous]'s tenth slot is x:
     named x the constant is accepted ([p454_hafc_at_x]); named k6, with
@@ -435,7 +478,9 @@
     same definition is accepted and its [About] reads "x = k6" (measured
     in a scratch copy of this file).  The header quotes the refusal of the
     constant's BODY at that slot, and N33 and N34 pin that form; both
-    forms are pinned.
+    forms are pinned.  CORRECTION (rocq-prover/rocq#22721): both refusals
+    are the state before rocq-prover/rocq#22721; with its universes N21
+    and N22 are accepted and are no longer [Fail] commands.
 
     N33, N34 (CONVERSION).  [HomAbForget_continuous]'s body is accepted at
     the constant's own tenth slot x ([p454_hafc_body_at_x]); at k6, with
@@ -449,6 +494,9 @@
       (RMod R)^op Ab (HomAbForget R A) K" and "Functor.Compose_obligation_1
       J (RMod R)^op Ab (CoHomAb Ab_AbEnriched A ◯ (RMod_Forget_Ab R)^op)
       K").
+    CORRECTION (rocq-prover/rocq#22721): both refusals are the state
+    before rocq-prover/rocq#22721; with its universes N33 and N34 are
+    accepted and are no longer [Fail] commands.
 
     N23 (CONVERSION).  Mac Lane's last step: the representing object of
     the text form is F ℤ up to isomorphism ([p454_watts_Fz], restating
@@ -489,7 +537,9 @@
     ([p454_unc_Z_ccc]) and apart ([p454_unc_Z_apart], at [Int_Ring@{c p
     a}]); at a generic ring it holds with the three STRICTLY apart
     ([p454_unc_apart], [c < a], [p < a]), where the special adjoint
-    functor theorem's route is refused (N17); and the category of
+    functor theorem's route is refused (N17; CORRECTION
+    (rocq-prover/rocq#22721): N17 is accepted since the universes of
+    rocq-prover/rocq#22721); and the category of
     ℤ-modules at a [Set] carrier is formed ([p454_rmod_at_set]), so the
     refusals below are the theorem's.  N24, the witness at a [Set]
     carrier:
@@ -497,6 +547,9 @@
       Set}]" while it is expected to have type "obj[RMod@{<1> <2> <3> <4>
       <5>} Int_Ring@{<5> <4> <3>}]" (universe inconsistency: Cannot enforce
       Set = <3> because Set < <5> <= <3>).
+    CORRECTION (rocq-prover/rocq#22721): that refusal of N24 is the
+    state before rocq-prover/rocq#22721; with its universes N24 is
+    accepted and is no longer a [Fail] command.  N25 is still refused.
     N25, the theorem itself at [RingObject@{Set Set Set}]:
       The term "T" has type "(RMod@{o x Set Set Set} R)^op ⟶ Ab@{b Set}"
       while it is expected to have type "(RMod@{<1> <2> <3> <4> <5>} ?R)^op
@@ -541,9 +594,11 @@
     Colimit.v's [left_adjoint_iso] refusal over the two
     [Diagonal_Coproduct_Adjunction]s, which needs Instance/Mod/Coproduct.v,
     an import no target carries.  (c) WellPowered.v's closed-binder form
-    of the ring collapse (N11 says why).  (d) Unconditional.v's measurement
+    of the ring collapse (N11 says why; N11 itself is accepted since the
+    universes of rocq-prover/rocq#22721).  (d) Unconditional.v's measurement
     that [Set < c], deleted from a binder, is re-inferred: a readback, of
-    which N24 and N25 pin the consequence.  (e) Flip censuses ([Defined]
+    which N24 and N25 pinned the consequence (N25 alone since the
+    universes of rocq-prover/rocq#22721, N24 being accepted).  (e) Flip censuses ([Defined]
     against [Qed]) and the closure of the targets under [Print
     Assumptions]: measurements of the build rather than of commands; the
     Makefile's print-assumptions gate is where closure is kept.
@@ -763,7 +818,10 @@ Definition p454_tensor_homZ_apart@{ra rc rp +| rc < ra, rp < ra +}
 Definition p454_homzl_ring_adj@{r +} {R : RingObject@{r r r}} :=
   @homzl_ring_adjunction R.
 
-Fail Definition p454_n3_homzl_ring_apart@{ra rc rp +| rc < ra, rp < ra +}
+(* N3 (UNIVERSE), now accepted: [homzl_ring_adjunction] at [rc < ra].
+   Previously refused with "Cannot enforce rc = ra because rc < ra";
+   accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n3_homzl_ring_apart@{ra rc rp +| rc < ra, rp < ra +}
   {R : RingObject@{ra rc rp}} :=
   @homzl_ring_adjunction R.
 
@@ -771,28 +829,28 @@ Fail Definition p454_n3_homzl_ring_apart@{ra rc rp +| rc < ra, rp < ra +}
 
 (* CONTROL: [RMod_Cogenerator_large] is a cogenerator, indexed at the
    object universe. *)
-Definition p454_large_cog@{a c p o x +|
-    Set < o, c < o, c < x, p <= a, c <= a, a <= o +}
-  (R : RingObject@{a c p}) : Cogenerator@{o o c} (RMod@{o x a p c} R) :=
+Definition p454_large_cog@{a c p o +|
+    c < o, max(p, c) <= a, a <= o +}
+  (R : RingObject@{a c p}) : Cogenerator@{o o c} (RMod@{o a p c} R) :=
   RMod_Cogenerator_large R.
 
 (* CONTROL: [cogen_prod] at [RMod_Complete R] takes a cogenerator indexed
    at the carrier universe. *)
-Definition p454_small_cog_prod@{a c p o x +|
-    Set < o, c < o, c < x, p <= a, c <= a, a <= o +}
-  (R : RingObject@{a c p}) (G : Cogenerator@{c o c} (RMod@{o x a p c} R)) :
-  RMod@{o x a p c} R :=
+Definition p454_small_cog_prod@{a c p o +|
+    c < o, max(p, c) <= a, a <= o +}
+  (R : RingObject@{a c p}) (G : Cogenerator@{c o c} (RMod@{o a p c} R)) :
+  RMod@{o a p c} R :=
   cogen_prod (RMod_Complete R) G.
 
 (* CONTROL: [QZ_cogen_prod], restated. *)
 Definition p454_qz_cogen_prod@{r a +} (R : RingObject@{r r r})
-  (HC : QZ_family_cogenerates@{a r r _ _}) : RMod R :=
+  (HC : QZ_family_cogenerates@{a r r}) : RMod R :=
   cogen_prod (RMod_Complete R) (coext_cogenerator R (QZ_Cogenerator HC)).
 
-Check @RMod@{_ _ _ _ _}.
+Check @RMod@{_ _ _ _}.
 Fail Definition p454_n4_large_cog_prod@{a c p o x +|
     Set < o, c < o, c < x, p <= a, c <= a, a <= o +}
-  (R : RingObject@{a c p}) : RMod@{o x a p c} R :=
+  (R : RingObject@{a c p}) : RMod@{o a p c} R :=
   cogen_prod (RMod_Complete R) (RMod_Cogenerator_large R).
 
 (* CONTROL: an adjunction whose two categories share their hom
@@ -819,13 +877,13 @@ Example p454_ra_cog_obj@{co do h c +}
   eq_refl.
 
 Example p454_qz_member@{r a c +} (R : RingObject@{r r r})
-  (HI : @Injective Ab@{a r} QZ) (HC : QZ_family_cogenerates@{a r c _ _})
+  (HI : @Injective Ab@{a r} QZ) (HC : QZ_family_cogenerates@{a r c})
   (u : poly_unit@{c}) :
   cog_obj (snd (QZ_injective_cogenerator R HI HC)) u = CoextObj R QZ :=
   eq_refl.
 
 (* CONTROL: the metatheorems at their stated types. *)
-Definition p454_qz_dne@{a h c +} (HC : QZ_family_cogenerates@{a h c _ _}) :
+Definition p454_qz_dne@{a h c +} (HC : QZ_family_cogenerates@{a h c}) :
   ∀ P : Prop, ~~P → P :=
   QZ_cogenerates_Ab_DNE HC.
 
@@ -865,71 +923,77 @@ Definition p454_coext_wlem@{r +}
 Definition p454_wp_pin_U@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c}) :
-  WellPowered@{o c c o x} (RMod@{o x a p c} R) :=
+  WellPowered@{o c c o x} (RMod@{o a p c} R) :=
   fun W => RMod_WellPoweredAt_untruncate U W.
 
 (* CONTROL: (1) one universe up, with nothing assumed; its fifth slot
    is x. *)
 Definition p454_wp_up@{a c p o x w +|
     Set < o, c < o, c < x, p <= a, c <= a, a <= o, c < w +}
-  {R : RingObject@{a c p}} (W : obj[RMod@{o x a p c} R]) :
-  WellPoweredAt@{w o o c x} W :=
+  {R : RingObject@{a c p}} (W : obj[RMod@{o a p c} R]) :
+  WellPoweredAt@{w o o c} W :=
   RMod_WellPoweredAt_up W.
 
 Check @WellPowered@{_ _ _ _ _}.
 Fail Definition p454_n6_wp_up_at_pin@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} :
-  WellPowered@{o c c o x} (RMod@{o x a p c} R) :=
+  WellPowered@{o c c o x} (RMod@{o a p c} R) :=
   fun W => RMod_WellPoweredAt_up W.
 
-Check @WellPoweredAt@{_ _ _ _ _}.
-Fail Definition p454_n7_wp_up_fifth_slot@{a c p o x w +|
+Check @WellPoweredAt@{_ _ _ _}.
+(* N7 (UNIVERSE), now accepted: (1) with its fifth slot named w, at
+   [x < w].  Previously refused with "Cannot enforce x = w because
+   x < w"; accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n7_wp_up_fifth_slot@{a c p o x w +|
     Set < o, c < o, c < x, p <= a, c <= a, a <= o, c < w, x < w +}
-  {R : RingObject@{a c p}} (W : obj[RMod@{o x a p c} R]) :
-  WellPoweredAt@{w o o c w} W :=
+  {R : RingObject@{a c p}} (W : obj[RMod@{o a p c} R]) :
+  WellPoweredAt@{w o o c} W :=
   RMod_WellPoweredAt_up W.
 
-Fail Definition p454_n28_wp_up_fifth_slot_below@{a c p o x w +|
+(* N28 (UNIVERSE), now accepted: the same at [w < x].  Previously
+   refused with "Cannot enforce x = w because w < x"; accepted since the
+   universes of rocq-prover/rocq#22721. *)
+Definition p454_n28_wp_up_fifth_slot_below@{a c p o x w +|
     Set < o, c < o, c < x, p <= a, c <= a, a <= o, c < w, w < x +}
-  {R : RingObject@{a c p}} (W : obj[RMod@{o x a p c} R]) :
-  WellPoweredAt@{w o o c w} W :=
+  {R : RingObject@{a c p}} (W : obj[RMod@{o a p c} R]) :
+  WellPoweredAt@{w o o c} W :=
   RMod_WellPoweredAt_up W.
 
 (* CONTROL: (3) at the pin, under [U]. *)
 Definition p454_cwp_pin_U@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c}) :
-  CoWellPowered@{o c c o x} (RMod@{o x a p c} R) :=
+  CoWellPowered@{o c c o x} (RMod@{o a p c} R) :=
   fun W => RMod_CoWellPoweredAt_untruncate U W.
 
 (* CONTROL: (5) one universe up, with nothing assumed, and at
    [RingObject@{c c c}] with [c < w] alone. *)
-Definition p454_cwp_up@{a c p o x w +|
-    Set < o, c < o, c < x, p <= a, c <= a, a <= o, c < w, a <= w +}
+Definition p454_cwp_up@{a c p o w +|
+    c < o, max(p, c) <= a, a <= o, c < w, a <= w +}
   {R : RingObject@{a c p}} :
-  ∀ W : obj[RMod@{o x a p c} R],
-    @WellPoweredAt@{w o o c x} ((RMod@{o x a p c} R)^op) W :=
+  ∀ W : obj[RMod@{o a p c} R],
+    @WellPoweredAt@{w o o c} ((RMod@{o a p c} R)^op) W :=
   RMod_CoWellPowered_up.
 
 Definition p454_cwp_up_ccc@{c o x w +| Set < o, c < o, c < x, c < w +}
   {R : RingObject@{c c c}} :
-  ∀ W : obj[RMod@{o x c c c} R],
-    @WellPoweredAt@{w o o c x} ((RMod@{o x c c c} R)^op) W :=
+  ∀ W : obj[RMod@{o c c c} R],
+    @WellPoweredAt@{w o o c} ((RMod@{o c c c} R)^op) W :=
   fun W => RMod_CoWellPoweredAt_up W.
 
 Check @CoWellPowered@{_ _ _ _ _}.
 Fail Definition p454_n8_cwp_up_at_pin@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} :
-  CoWellPowered@{o c c o x} (RMod@{o x a p c} R) :=
+  CoWellPowered@{o c c o x} (RMod@{o a p c} R) :=
   fun W => RMod_CoWellPoweredAt_up W.
 
 (* CONTROL: [pim_fn]'s body, restated, spending [U]. *)
 Definition p454_pim_fn_U@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c})
-  {W : obj[RMod@{o x a p c} R]} (m : @SubObj (RMod@{o x a p c} R) W)
+  {W : obj[RMod@{o a p c} R]} (m : @SubObj (RMod@{o a p c} R) W)
   (p : smod_carrier (psm_sub (pimage (Subobject.sub_mono m)))) :
   smod_carrier (subobj_smod m) :=
   existT (fun b => smod_mem (subobj_smod m) b) (`1 p) (U _ (`2 p)).
@@ -937,7 +1001,7 @@ Definition p454_pim_fn_U@{a c p o x +|
 Fail Definition p454_n9_pim_fn_no_U@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}}
-  {W : obj[RMod@{o x a p c} R]} (m : @SubObj (RMod@{o x a p c} R) W)
+  {W : obj[RMod@{o a p c} R]} (m : @SubObj (RMod@{o a p c} R) W)
   (p : smod_carrier (psm_sub (pimage (Subobject.sub_mono m)))) :
   smod_carrier (subobj_smod m) :=
   existT (fun b => smod_mem (subobj_smod m) b) (`1 p) ((`2 p) _ (fun x => x)).
@@ -946,7 +1010,7 @@ Fail Definition p454_n9_pim_fn_no_U@{a c p o x +|
 Definition p454_pre_fn_U@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c})
-  {W : obj[RMod@{o x a p c} R]} (u : @QuotObj (RMod@{o x a p c} R) W)
+  {W : obj[RMod@{o a p c} R]} (u : @QuotObj (RMod@{o a p c} R) W)
   (q : carrier (cmon_setoid (quot_cod u))) : carrier (cmon_setoid W) :=
   `1 (U _ (squash_of_ex
              (rmod_epic_surjective (quot_epi u) (quot_is_epic u) q))).
@@ -954,7 +1018,7 @@ Definition p454_pre_fn_U@{a c p o x +|
 Fail Definition p454_n10_pre_fn_match@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}}
-  {W : obj[RMod@{o x a p c} R]} (u : @QuotObj (RMod@{o x a p c} R) W)
+  {W : obj[RMod@{o a p c} R]} (u : @QuotObj (RMod@{o a p c} R) W)
   (q : carrier (cmon_setoid (quot_cod u))) : carrier (cmon_setoid W) :=
   match rmod_epic_surjective (quot_epi u) (quot_is_epic u) q with
   | ex_intro _ a _ => a
@@ -962,20 +1026,23 @@ Fail Definition p454_n10_pre_fn_match@{a c p o x +|
 
 (* CONTROL: the ring as a module over itself at [RingObject@{c c c}]. *)
 Definition p454_ring_obj_ccc@{c o x +| Set < o, c < o, c < x +}
-  (R : RingObject@{c c c}) : obj[RMod@{o x c c c} R] :=
+  (R : RingObject@{c c c}) : obj[RMod@{o c c c} R] :=
   Ring_RMod R.
 
-Fail Definition p454_n11_ring_obj_apart@{a c p o x +|
+(* N11 (UNIVERSE), now accepted: the ring as a module over itself at
+   [c < a].  Previously refused with "Cannot enforce a = c because
+   c < a"; accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n11_ring_obj_apart@{a c p o x +|
     Set < o, c < o, c < x, p <= a, c < a, a <= o +}
-  (R : RingObject@{a c p}) : obj[RMod@{o x a p c} R] :=
+  (R : RingObject@{a c p}) : obj[RMod@{o a p c} R] :=
   Ring_RMod R.
 
 (* CONTROL: (2)'s record under a CLOSED universe list: its universes
    are exactly the five named. *)
-Definition p454_wp_record_closed@{a c p o x |
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
+Definition p454_wp_record_closed@{a c p o |
+    Set < c, c < o, max(p, c) <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c})
-  (W : obj[RMod@{o x a p c} R]) : WellPoweredAt@{c o o c x} W :=
+  (W : obj[RMod@{o a p c} R]) : WellPoweredAt@{c o o c} W :=
   {| wp_index   := PSubmodule W;
      wp_to      := fun P => smod_subobj (psm_sub P);
      wp_from    := fun m => pimage (Subobject.sub_mono m);
@@ -985,19 +1052,22 @@ Definition p454_wp_record_closed@{a c p o x |
 Definition p454_cwp_record@{a c p o x +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c})
-  (W : obj[RMod@{o x a p c} R]) :
-  @WellPoweredAt@{c o o c x} ((RMod@{o x a p c} R)^op) W :=
+  (W : obj[RMod@{o a p c} R]) :
+  @WellPoweredAt@{c o o c} ((RMod@{o a p c} R)^op) W :=
   {| wp_index   := PSubmodule W;
      wp_to      := pquot;
      wp_from    := fun u => pker (quot_epi u);
      wp_to_from := cwp_to_from U |}.
 
 Check @Untruncate@{_}.
-Fail Definition p454_n12_cwp_record_closed@{a c p o x |
+(* N12 (BINDER), now accepted: (3)'s record under a CLOSED universe
+   list.  Previously refused with "Universes <1> (...) <2> (...) are
+   unbound."; accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n12_cwp_record_closed@{a c p o x |
     Set < c, c < o, c < x, p <= a, c <= a, a <= o +}
   {R : RingObject@{a c p}} (U : Untruncate@{c})
-  (W : obj[RMod@{o x a p c} R]) :
-  @WellPoweredAt@{c o o c x} ((RMod@{o x a p c} R)^op) W :=
+  (W : obj[RMod@{o a p c} R]) :
+  @WellPoweredAt@{c o o c} ((RMod@{o a p c} R)^op) W :=
   {| wp_index   := PSubmodule W;
      wp_to      := pquot;
      wp_from    := fun u => pker (quot_epi u);
@@ -1006,32 +1076,35 @@ Fail Definition p454_n12_cwp_record_closed@{a c p o x |
 (* CONTROL: (5)'s construction with [RModPropSurjective] unfolded into
    its [Prop], as one term, under an extensible universe list. *)
 Definition p454_cwp_up_unfolded@{a c p o x w +| c < w, a <= w +}
-  {R : RingObject@{a c p}} (W : obj[RMod@{o x a p c} R]) :
-  @WellPoweredAt@{w o o c x} ((RMod@{o x a p c} R)^op) W :=
-  {| wp_index := { Q : RModObject@{c a c c c a c p} R
-                 & { e : W ~{RMod@{o x a p c} R}~> Q &
+  {R : RingObject@{a c p}} (W : obj[RMod@{o a p c} R]) :
+  @WellPoweredAt@{w o o c} ((RMod@{o a p c} R)^op) W :=
+  {| wp_index := { Q : RModObject@{c p c c} R
+                 & { e : W ~{RMod@{o a p c} R}~> Q &
                      ∀ b : carrier (cmon_setoid Q),
                        (exists a0 : carrier (cmon_setoid W),
                           @pequiv _ _ (cmon_prop Q)
                             (cmon_map (rm_hom e) a0) b)%type } };
-     wp_to := fun i => @mk_quot (RMod@{o x a p c} R) W (`1 i) (`1 (`2 i))
+     wp_to := fun i => @mk_quot (RMod@{o a p c} R) W (`1 i) (`1 (`2 i))
                          (rmod_prop_surjective_epic _ (`2 (`2 i)));
      wp_from := fun u => existT _ (quot_cod u)
                   (existT _ (quot_epi u)
                      (rmod_epic_surjective _ (quot_is_epic u)));
      wp_to_from := ltac:(intro u; exists iso_id; simpl; cat) |}.
 
-Check @RModObject@{_ _ _ _ _ _ _ _}.
-Fail Definition p454_n13_cwp_up_closed@{a c p o x w | c < w, a <= w +}
-  {R : RingObject@{a c p}} (W : obj[RMod@{o x a p c} R]) :
-  @WellPoweredAt@{w o o c x} ((RMod@{o x a p c} R)^op) W :=
-  {| wp_index := { Q : RModObject@{c a c c c a c p} R
-                 & { e : W ~{RMod@{o x a p c} R}~> Q &
+Check @RModObject@{_ _ _ _}.
+(* N13 (BINDER), now accepted: (5)'s unfolded construction under a
+   CLOSED universe list.  Previously refused with the text of N12;
+   accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n13_cwp_up_closed@{a c p o x w | c < w, a <= w +}
+  {R : RingObject@{a c p}} (W : obj[RMod@{o a p c} R]) :
+  @WellPoweredAt@{w o o c} ((RMod@{o a p c} R)^op) W :=
+  {| wp_index := { Q : RModObject@{c p c c} R
+                 & { e : W ~{RMod@{o a p c} R}~> Q &
                      ∀ b : carrier (cmon_setoid Q),
                        (exists a0 : carrier (cmon_setoid W),
                           @pequiv _ _ (cmon_prop Q)
                             (cmon_map (rm_hom e) a0) b)%type } };
-     wp_to := fun i => @mk_quot (RMod@{o x a p c} R) W (`1 i) (`1 (`2 i))
+     wp_to := fun i => @mk_quot (RMod@{o a p c} R) W (`1 i) (`1 (`2 i))
                          (rmod_prop_surjective_epic _ (`2 (`2 i)));
      wp_from := fun u => existT _ (quot_cod u)
                   (existT _ (quot_epi u)
@@ -1041,15 +1114,15 @@ Fail Definition p454_n13_cwp_up_closed@{a c p o x w | c < w, a <= w +}
 (** ** N14 (UNIVERSE), former N15 (positive): Instance/Mod/Colimit.v *)
 
 (* CONTROL: the solution set at a [Set] carrier. *)
-Definition p454_sols_at_set@{go gx ga gp +|
-    Set < go, Set < gx, gp <= ga, ga <= go +}
+Definition p454_sols_at_set@{go ga gp |
+    Set < go, gp <= ga, ga <= go}
   (R : RingObject@{ga Set gp}) (J : Category@{Set Set Set})
-  (D : J ⟶ RMod@{go gx ga gp Set} R) :=
+  (D : J ⟶ RMod@{go ga gp Set} R) :=
   @Diagonal_RMod_solution_set R J D.
 
 (* CONTROL: the colimit above [Set]. *)
-Definition p454_colim_above_set@{a c p o x jo +|
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o, jo <= c +}
+Definition p454_colim_above_set@{a c p o jo +|
+    Set < c, c < o, max(p, c) <= a, a <= o, jo <= c +}
   (R : RingObject@{a c p}) (J : Category@{jo c c}) :=
   RMod_colim_via_GAFT R J.
 
@@ -1083,39 +1156,39 @@ Definition p454_n15_initial_vs_zero (R : RingObject) :=
 (* CONTROL: [watts_ex3_forget_obj], restated: the representing object is
    the ring up to isomorphism. *)
 Definition p454_ex3_forget_obj@{c o x b g +} (R : RingObject@{c c c})
-  (G : Cogenerator@{g o c} (RMod@{o x c c c} R)) (U : Untruncate@{c}) :
+  (G : Cogenerator@{g o c} (RMod@{o c c c} R)) (U : Untruncate@{c}) :
   projT1 (watts_ex3_forget R G U
-           : { A : RMod@{o x c c c} R &
-               @Isomorphism (@Fun (RMod@{o x c c c} R) Ab@{b c})
+           : { A : RMod@{o c c c} R &
+               @Isomorphism (@Fun (RMod@{o c c c} R) Ab@{b c})
                  (HomAb (RMod_AbEnriched R) A) (RMod_Forget_Ab R) })
-    ≅[RMod@{o x c c c} R] Ring_RMod R :=
+    ≅[RMod@{o c c c} R] Ring_RMod R :=
   watts_ex3_forget_obj R G U.
 
 Check @Cogenerator@{_ _ _}.
 Check @Ab@{_ _}.
 Fail Example p454_n16_ex3_forget_obj_refl@{c o x b g +}
   (R : RingObject@{c c c})
-  (G : Cogenerator@{g o c} (RMod@{o x c c c} R)) (U : Untruncate@{c}) :
+  (G : Cogenerator@{g o c} (RMod@{o c c c} R)) (U : Untruncate@{c}) :
   projT1 (watts_ex3_forget R G U
-           : { A : RMod@{o x c c c} R &
-               @Isomorphism (@Fun (RMod@{o x c c c} R) Ab@{b c})
+           : { A : RMod@{o c c c} R &
+               @Isomorphism (@Fun (RMod@{o c c c} R) Ab@{b c})
                  (HomAb (RMod_AbEnriched R) A) (RMod_Forget_Ab R) })
     = Ring_RMod R := eq_refl.
 
 (* CONTROL: [watt_at_forget], restated: no hypothesis, and the
    representing object [Ring_RMod R] by conversion. *)
-Definition p454_watt_at_forget@{c o x b +} (R : RingObject@{c c c}) :
-  @Isomorphism (@Fun (RMod@{o x c c c} R) Ab@{b c})
+Definition p454_watt_at_forget@{c o b +} (R : RingObject@{c c c}) :
+  @Isomorphism (@Fun (RMod@{o c c c} R) Ab@{b c})
     (HomAb (RMod_AbEnriched R) (Ring_RMod R)) (RMod_Forget_Ab R) :=
   watt_at_forget R.
 
 (* CONTROL: [watts_theorem_sets]'s body at [RingObject@{c c c}]. *)
-Definition p454_sets_ccc@{c o x a pk pa ra rt +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+Definition p454_sets_ccc@{c o a pk pa +}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
-  Representable@{ra rt pa o c} (Ab_Forget ◯ T) :=
+  Representable@{o c _} (Ab_Forget ◯ T) :=
   continuous_Set_functor_representable (Ab_Forget ◯ T)
     (Complete_op_of_Cocomplete (RMod_Cocomplete_via_GAFT R))
     (Continuous_PreservesImageLimit
@@ -1125,12 +1198,12 @@ Definition p454_sets_ccc@{c o x a pk pa ra rt +}
 
 (* CONTROL: the same body with the ring's three universes named apart and
    no constraint among them. *)
-Definition p454_sets_apart_free@{a c p o x b pk pa ra rt +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
-  (contT : @PreservesImageLimit@{o c b c pk c pa c}
-             ((RMod@{o x a p c} R)^op) Ab@{b c} T)
+Definition p454_sets_apart_free@{a c p o b pk pa +}
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
+  (contT : @PreservesImageLimit@{o c b c pk pa c}
+             ((RMod@{o a p c} R)^op) Ab@{b c} T)
   (U : Untruncate@{c}) :
-  Representable@{ra rt pa o c} (Ab_Forget@{b pa c} ◯ T) :=
+  Representable@{o c _} (Ab_Forget@{b pa c} ◯ T) :=
   continuous_Set_functor_representable (Ab_Forget ◯ T)
     (Complete_op_of_Cocomplete (RMod_Cocomplete_via_GAFT R))
     (Continuous_PreservesImageLimit
@@ -1141,24 +1214,27 @@ Definition p454_sets_apart_free@{a c p o x b pk pa ra rt +}
 (* CONTROL: Exercise 3's form keeps the ring's universes strictly
    apart. *)
 Definition p454_ex3_apart@{a c p o x b g pk pa ra rt +| c < a, p < a +}
-  {R : RingObject@{a c p}} (T : RMod@{o x a p c} R ⟶ Ab@{b c})
-  (AF : @AdditiveFunctor (RMod@{o x a p c} R) Ab@{b c}
+  {R : RingObject@{a c p}} (T : RMod@{o a p c} R ⟶ Ab@{b c})
+  (AF : @AdditiveFunctor (RMod@{o a p c} R) Ab@{b c}
           (RMod_AbEnriched R) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c b c pk c pa c}
-             (RMod@{o x a p c} R) Ab@{b c} T)
-  (G : Cogenerator@{g o c} (RMod@{o x a p c} R))
+  (contT : @PreservesImageLimit@{o c b c pk pa c}
+             (RMod@{o a p c} R) Ab@{b c} T)
+  (G : Cogenerator@{g o c} (RMod@{o a p c} R))
   (U : Untruncate@{c}) :=
   watts_ex3 T AF contT G U.
 
-Check @PreservesImageLimit@{_ _ _ _ _ _ _ _}.
-Check @Representable@{_ _ _ _ _}.
+Check @PreservesImageLimit@{_ _ _ _ _ _ _}.
+Check @Representable@{_ _ _}.
 Check @Category.Instance.Ab.Ab_Forget@{_ _ _}.
-Fail Definition p454_n17_sets_apart@{a c p o x b pk pa ra rt +| c < a +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
-  (contT : @PreservesImageLimit@{o c b c pk c pa c}
-             ((RMod@{o x a p c} R)^op) Ab@{b c} T)
+(* N17 (UNIVERSE), now accepted: [watts_theorem_sets]'s body at
+   [c < a].  Previously refused with "Cannot enforce c = a because
+   c < a"; accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n17_sets_apart@{a c p o x b pk pa ra rt +| c < a +}
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
+  (contT : @PreservesImageLimit@{o c b c pk pa c}
+             ((RMod@{o a p c} R)^op) Ab@{b c} T)
   (U : Untruncate@{c}) :
-  Representable@{ra rt pa o c} (Category.Instance.Ab.Ab_Forget@{b pa c} ◯ T) :=
+  Representable@{o c _} (Category.Instance.Ab.Ab_Forget@{b pa c} ◯ T) :=
   continuous_Set_functor_representable (Ab_Forget ◯ T)
     (Complete_op_of_Cocomplete (RMod_Cocomplete_via_GAFT R))
     (Continuous_PreservesImageLimit
@@ -1168,21 +1244,28 @@ Fail Definition p454_n17_sets_apart@{a c p o x b pk pa ra rt +| c < a +}
 
 (* CONTROL: R as a cogenerator of (RMod R)^op at [RingObject@{c c c}]. *)
 Definition p454_rmodop_cog_ccc@{c o x +| Set < o, c < o, c < x +}
-  (R : RingObject@{c c c}) : Cogenerator ((RMod@{o x c c c} R)^op) :=
+  (R : RingObject@{c c c}) : Cogenerator ((RMod@{o c c c} R)^op) :=
   RModop_Cogenerator R.
 
-Fail Definition p454_n18_rmodop_cog_apart@{a c p o x +|
+(* N18 (UNIVERSE), now accepted: [RModop_Cogenerator] at [c < a].
+   Previously refused with N17's text; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n18_rmodop_cog_apart@{a c p o x +|
     Set < o, c < o, c < x, p <= a, c < a, a <= o +}
-  (R : RingObject@{a c p}) : Cogenerator ((RMod@{o x a p c} R)^op) :=
+  (R : RingObject@{a c p}) : Cogenerator ((RMod@{o a p c} R)^op) :=
   RModop_Cogenerator R.
 
-Fail Definition p454_n19_sets_level_above_pa@{c o x a s pk pa ra rt +|
+(* N19 (UNIVERSE), now accepted: the text form's Sets level s for
+   [Ab_Forget] at [pa < s].  Previously refused with "Cannot enforce
+   pa = s because pa < s"; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n19_sets_level_above_pa@{c o x a s pk pa ra rt +|
     pa < s +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
-  Representable@{ra rt s o c} (Category.Instance.Ab.Ab_Forget@{a s c} ◯ T) :=
+  Representable@{o c _} (Category.Instance.Ab.Ab_Forget@{a s c} ◯ T) :=
   continuous_Set_functor_representable (Ab_Forget ◯ T)
     (Complete_op_of_Cocomplete (RMod_Cocomplete_via_GAFT R))
     (Continuous_PreservesImageLimit
@@ -1190,13 +1273,16 @@ Fail Definition p454_n19_sets_level_above_pa@{c o x a s pk pa ra rt +|
           Ab_Forget_creates_continuous))
     (RModop_Cogenerator R) (RMod_CoWellPowered_untruncate U).
 
-Fail Definition p454_n29_sets_level_below_pa@{c o x a s pk pa ra rt +|
+(* N29 (UNIVERSE), now accepted: the same at [s < pa].  Previously
+   refused with "Cannot enforce pa = s because s < pa"; accepted since
+   the universes of rocq-prover/rocq#22721. *)
+Definition p454_n29_sets_level_below_pa@{c o x a s pk pa ra rt +|
     s < pa +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
-  Representable@{ra rt s o c} (Category.Instance.Ab.Ab_Forget@{a s c} ◯ T) :=
+  Representable@{o c _} (Category.Instance.Ab.Ab_Forget@{a s c} ◯ T) :=
   continuous_Set_functor_representable (Ab_Forget ◯ T)
     (Complete_op_of_Cocomplete (RMod_Cocomplete_via_GAFT R))
     (Continuous_PreservesImageLimit
@@ -1210,21 +1296,28 @@ Fail Definition p454_n29_sets_level_below_pa@{c o x a s pk pa ra rt +|
 Definition p454_forget_op_cont@{c o x +| Set < o, c < o, c < x +}
   (R : RingObject@{c c c}) :
   ContinuousFunctor
-    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o x c c c} R ⟶ Ab@{o c})) :=
+    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o c c c} R ⟶ Ab@{o c})) :=
   right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)).
 
-Fail Definition p454_n20_forget_op_cont_above@{c o x m +|
+(* N20 (UNIVERSE), now accepted: the composite's first factor with its
+   [Ab] at [o < m].  Previously refused with "Cannot enforce m = o
+   because o < m"; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n20_forget_op_cont_above@{c o x m +|
     Set < o, c < o, c < x, o < m +}
   (R : RingObject@{c c c}) :
   ContinuousFunctor
-    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o x c c c} R ⟶ Ab@{m c})) :=
+    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o c c c} R ⟶ Ab@{m c})) :=
   right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)).
 
-Fail Definition p454_n30_forget_op_cont_below@{c o x m +|
+(* N30 (UNIVERSE), now accepted: the same at [m < o].  Previously
+   refused with "Cannot enforce m = o because m < o"; accepted since the
+   universes of rocq-prover/rocq#22721. *)
+Definition p454_n30_forget_op_cont_below@{c o x m +|
     Set < o, c < o, c < x, m < o +}
   (R : RingObject@{c c c}) :
   ContinuousFunctor
-    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o x c c c} R ⟶ Ab@{m c})) :=
+    (Opposite_Functor (RMod_Forget_Ab R : RMod@{o c c c} R ⟶ Ab@{m c})) :=
   right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)).
 
 (* CONTROL: [HomAbForget_continuous]'s body, the header's composite form,
@@ -1232,28 +1325,36 @@ Fail Definition p454_n30_forget_op_cont_below@{c o x m +|
 Definition p454_hafc_body_at_o@{c o x b +} (R : RingObject@{c c c})
   (A : AbObject@{c c c}) :
   ContinuousFunctor (@CoHomAb Ab@{o c} _ Ab_AbEnriched A
-                       ◯ Opposite_Functor (RMod_Forget_Ab@{x o o c c c} R)
-                     : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+                       ◯ Opposite_Functor (RMod_Forget_Ab@{o o c c c} R)
+                     : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
 
 Check @AbObject@{_ _ _}.
-Check @RMod_Forget_Ab@{_ _ _ _ _ _}.
-Fail Definition p454_n31_hafc_body_above_o@{c o x m b +| o < m +}
+Check @RMod_Forget_Ab@{_ _ _ _ _}.
+(* N31 (CONVERSION), now accepted: [HomAbForget_continuous]'s body with
+   the composite's intermediate [Ab] at [o < m].  Previously refused with
+   a "cannot unify" of two [padd_respects] terms differing in that [Ab]
+   universe, m against o; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n31_hafc_body_above_o@{c o x m b +| o < m +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
   ContinuousFunctor (@CoHomAb Ab@{m c} _ Ab_AbEnriched A
-                       ◯ Opposite_Functor (RMod_Forget_Ab@{x o m c c c} R)
-                     : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+                       ◯ Opposite_Functor (RMod_Forget_Ab@{o m c c c} R)
+                     : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
 
-Fail Definition p454_n32_hafc_body_below_o@{c o x m b +| m < o +}
+(* N32 (CONVERSION), now accepted: the same at [m < o].  Previously
+   refused with N31's text; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n32_hafc_body_below_o@{c o x m b +| m < o +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
   ContinuousFunctor (@CoHomAb Ab@{m c} _ Ab_AbEnriched A
-                       ◯ Opposite_Functor (RMod_Forget_Ab@{x o m c c c} R)
-                     : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+                       ◯ Opposite_Functor (RMod_Forget_Ab@{o m c c c} R)
+                     : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
@@ -1261,59 +1362,73 @@ Fail Definition p454_n32_hafc_body_below_o@{c o x m b +| m < o +}
 (* CONTROL: [HomAbForget_continuous] with its tenth slot at x. *)
 Definition p454_hafc_at_x@{c o x b +} (R : RingObject@{c c c})
   (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ x}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   HomAbForget_continuous R A.
 
-Check @ContinuousFunctor@{_ _ _ _ _ _ _ _ _ _}.
-Fail Definition p454_n21_hafc_above_x@{c o x b k6 +| x < k6 +}
+Check @ContinuousFunctor@{_ _ _ _}.
+(* N21 (CONVERSION), now accepted: [HomAbForget_continuous] with its
+   tenth slot named k6, at [x < k6].  Previously refused with a "cannot
+   unify" of two [Cone] types differing in the [Ab] universe; accepted
+   since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n21_hafc_above_x@{c o x b k6 +| x < k6 +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ k6}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   HomAbForget_continuous R A.
 
-Fail Definition p454_n22_hafc_below_x@{c o x b k6 +| k6 < x +}
+(* N22 (CONVERSION), now accepted: the same at [k6 < x].  Previously
+   refused with N21's text; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n22_hafc_below_x@{c o x b k6 +| k6 < x +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ k6}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   HomAbForget_continuous R A.
 
 (* CONTROL: [HomAbForget_continuous]'s body with its tenth slot at x. *)
 Definition p454_hafc_body_at_x@{c o x b +} (R : RingObject@{c c c})
   (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ x}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
 
-Fail Definition p454_n33_hafc_body_above_x@{c o x b k6 +| x < k6 +}
+(* N33 (CONVERSION), now accepted: [HomAbForget_continuous]'s body with
+   the tenth slot named k6, at [x < k6].  Previously refused with the
+   header's "cannot unify" of two [Functor.Compose_obligation_1] terms;
+   accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p454_n33_hafc_body_above_x@{c o x b k6 +| x < k6 +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ k6}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
 
-Fail Definition p454_n34_hafc_body_below_x@{c o x b k6 +| k6 < x +}
+(* N34 (CONVERSION), now accepted: the same at [k6 < x].  Previously
+   refused with N33's text; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n34_hafc_body_below_x@{c o x b k6 +| k6 < x +}
   (R : RingObject@{c c c}) (A : AbObject@{c c c}) :
-  ContinuousFunctor@{_ _ _ _ _ _ _ _ _ k6}
-    (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c}) :=
+  ContinuousFunctor@{_ _ _ _}
+    (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c}) :=
   continuous_compose
     (right_adjoint_Continuous (Opposite_Adjunction _ _ (coex_adjunction R)))
     (CoHomAb_continuous Ab_AbEnriched A).
 
 (* CONTROL: a draft of [watts_ex3] that elaborates [watts_ex3_sets]
    twice, accepted with [s < x] declared. *)
-Definition p454_ex3_twice@{a c p o x b s g +| s < x +}
-  {R : RingObject@{a c p}} (T : RMod@{o x a p c} R ⟶ Ab@{b c})
-  (AF : @AdditiveFunctor (RMod@{o x a p c} R) Ab@{b c}
+Definition p454_ex3_twice@{a c p o b s g +| +}
+  {R : RingObject@{a c p}} (T : RMod@{o a p c} R ⟶ Ab@{b c})
+  (AF : @AdditiveFunctor (RMod@{o a p c} R) Ab@{b c}
           (RMod_AbEnriched R) Ab_AbEnriched T)
   (contT : ContinuousFunctor T)
-  (G : Cogenerator@{g o c} (RMod@{o x a p c} R))
+  (G : Cogenerator@{g o c} (RMod@{o a p c} R))
   (U : Untruncate@{c}) :
-  { A : RMod@{o x a p c} R &
-    @Isomorphism (@Fun (RMod@{o x a p c} R) Ab@{b c})
+  { A : RMod@{o a p c} R &
+    @Isomorphism (@Fun (RMod@{o a p c} R) Ab@{b c})
       (HomAb (RMod_AbEnriched R) A) T }.
 Proof.
   exists (wab_obj (watts_ex3_sets T (Continuous_PreservesImageLimit contT) G U
@@ -1324,19 +1439,19 @@ Defined.
 
 (* CONTROL: [watts_theorem_obj] and [watts_ex3_QZ_cogenerator],
    restated. *)
-Example p454_watts_obj@{c o x a pk pa ra rt +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (AF : @AdditiveFunctor ((RMod@{o x c c c} R)^op) Ab@{a c}
+Example p454_watts_obj@{c o a pk pa +}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (AF : @AdditiveFunctor ((RMod@{o c c c} R)^op) Ab@{a c}
           (AbEnriched_op (RMod_AbEnriched R)) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
   projT1 (watts_theorem T AF contT U)
     = @repr_obj _ _ (watts_theorem_sets T contT U
-                      : Representable@{ra rt pa o c} (Ab_Forget ◯ T)) :=
+                      : Representable@{o c _} (Ab_Forget ◯ T)) :=
   eq_refl.
 
-Example p454_ex3_qz_cog@{r o x +}
+Example p454_ex3_qz_cog@{r o +}
   {R : RingObject@{r r r}} (HI : @Injective Ab@{o r} QZ)
   (HC : QZ_family_cogenerates) :
   snd (QZ_injective_cogenerator R HI HC)
@@ -1345,28 +1460,28 @@ Example p454_ex3_qz_cog@{r o x +}
 (* CONTROL: [watts_theorem_Fz], restated: the representing object is F ℤ
    up to isomorphism. *)
 Definition p454_watts_Fz@{c o x a pk pa ra rt +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (AF : @AdditiveFunctor ((RMod@{o x c c c} R)^op) Ab@{a c}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (AF : @AdditiveFunctor ((RMod@{o c c c} R)^op) Ab@{a c}
           (AbEnriched_op (RMod_AbEnriched R)) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
   projT1 (watts_theorem T AF contT U)
-    ≅[RMod@{o x c c c} R]
+    ≅[RMod@{o c c c} R]
   fobj[projT1 (watts_theorem_adjoint T contT U)] (FreeAb SetsOne) :=
   watts_theorem_Fz T AF contT U.
 
 Check @RingObject@{_ _ _}.
-Check @RMod@{_ _ _ _ _}.
+Check @RMod@{_ _ _ _}.
 Check @Ab@{_ _}.
-Check @PreservesImageLimit@{_ _ _ _ _ _ _ _}.
+Check @PreservesImageLimit@{_ _ _ _ _ _ _}.
 Check @Untruncate@{_}.
 Fail Example p454_n23_Fz_refl@{c o x a pk pa ra rt +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (AF : @AdditiveFunctor ((RMod@{o x c c c} R)^op) Ab@{a c}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (AF : @AdditiveFunctor ((RMod@{o c c c} R)^op) Ab@{a c}
           (AbEnriched_op (RMod_AbEnriched R)) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
   projT1 (watts_theorem T AF contT U)
     = fobj[projT1 (watts_theorem_adjoint T contT U)] (FreeAb SetsOne) :=
@@ -1380,24 +1495,24 @@ Definition p454_ab_hom_Z@{a c +} :
 
 (* CONTROL: [watts_theorem_via_unconditional], restated, and its body at
    [eq_refl], which does not mention [U]. *)
-Definition p454_via_unconditional@{c o x a pk pa +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (AF : @AdditiveFunctor ((RMod@{o x c c c} R)^op) Ab@{a c}
+Definition p454_via_unconditional@{c o a pk pa +}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (AF : @AdditiveFunctor ((RMod@{o c c c} R)^op) Ab@{a c}
           (AbEnriched_op (RMod_AbEnriched R)) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
-  { A : RMod@{o x c c c} R &
-    @Isomorphism (@Fun ((RMod@{o x c c c} R)^op) Ab@{a c})
+  { A : RMod@{o c c c} R &
+    @Isomorphism (@Fun ((RMod@{o c c c} R)^op) Ab@{a c})
       (CoHomAb (RMod_AbEnriched R) A) T } :=
   watts_theorem_via_unconditional T AF contT U.
 
-Example p454_via_unconditional_body@{c o x a pk pa +}
-  {R : RingObject@{c c c}} (T : (RMod@{o x c c c} R)^op ⟶ Ab@{a c})
-  (AF : @AdditiveFunctor ((RMod@{o x c c c} R)^op) Ab@{a c}
+Example p454_via_unconditional_body@{c o a pk pa +}
+  {R : RingObject@{c c c}} (T : (RMod@{o c c c} R)^op ⟶ Ab@{a c})
+  (AF : @AdditiveFunctor ((RMod@{o c c c} R)^op) Ab@{a c}
           (AbEnriched_op (RMod_AbEnriched R)) Ab_AbEnriched T)
-  (contT : @PreservesImageLimit@{o c a c pk c pa c}
-             ((RMod@{o x c c c} R)^op) Ab@{a c} T)
+  (contT : @PreservesImageLimit@{o c a c pk pa c}
+             ((RMod@{o c c c} R)^op) Ab@{a c} T)
   (U : Untruncate@{c}) :
   watts_theorem_via_unconditional T AF contT U
     = watts_theorem_unconditional T AF (PreservesImageLimit_Continuous contT) :=
@@ -1406,58 +1521,62 @@ Example p454_via_unconditional_body@{c o x a pk pa +}
 (* CONTROL: [watts_unconditional_coext] and its [_2a], restated: with no
    [Untruncate], the module the unconditional theorem returns at
    [HomAbForget R A] is the coextension, and hom_ℤ(R, A). *)
-Definition p454_unc_coext@{c o x b +} (R : RingObject@{c c c})
+Definition p454_unc_coext@{c o b +} (R : RingObject@{c c c})
   (A : AbObject@{c c c}) :
   projT1 (watts_theorem_unconditional
-            (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c})
+            (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c})
             (HomAbForget_additive R A) (HomAbForget_continuous R A))
-    ≅[RMod@{o x c c c} R] CoextObj R A :=
+    ≅[RMod@{o c c c} R] CoextObj R A :=
   watts_unconditional_coext R A.
 
-Definition p454_unc_coext_2a@{c o x b +} (R : RingObject@{c c c})
+Definition p454_unc_coext_2a@{c o b +} (R : RingObject@{c c c})
   (A : AbObject@{c c c}) :
   projT1 (watts_theorem_unconditional
-            (HomAbForget R A : (RMod@{o x c c c} R)^op ⟶ Ab@{b c})
+            (HomAbForget R A : (RMod@{o c c c} R)^op ⟶ Ab@{b c})
             (HomAbForget_additive R A) (HomAbForget_continuous R A))
-    ≅[RMod@{o x c c c} R] HomZL (Ring_RMod (Ring_op R)) A :=
+    ≅[RMod@{o c c c} R] HomZL (Ring_RMod (Ring_op R)) A :=
   watts_unconditional_coext_2a R A.
 
 (** ** N24-N27 (UNIVERSE, CONVERSION): Instance/Mod/Watts/Unconditional.v *)
 
 (* CONTROL: the theorem at ℤ above [Set], the ring's universes collapsed
    and apart. *)
-Definition p454_unc_Z_ccc@{c o x b +|
-    Set < c, c < o, c < x, Set < b, c < b +}
-  (A : RMod@{o x c c c} Int_Ring@{c c c}) :=
+Definition p454_unc_Z_ccc@{c o b +|
+    Set < c, c < o, c < b +}
+  (A : RMod@{o c c c} Int_Ring@{c c c}) :=
   watts_unconditional_at_Z A.
 
-Definition p454_unc_Z_apart@{c p a o x b +|
-    Set < c, c <= a, p <= a, a <= o, c < o, c < x, Set < b, c < b +}
-  (A : RMod@{o x a p c} Int_Ring@{c p a}) :=
+Definition p454_unc_Z_apart@{c p a o b +|
+    Set < c, max(c, p) <= a, a <= o, c < o, c < b +}
+  (A : RMod@{o a p c} Int_Ring@{c p a}) :=
   watts_unconditional_at_Z A.
 
 (* CONTROL: the category of ℤ-modules at a [Set] carrier is formed. *)
 Definition p454_rmod_at_set@{o x +| Set < o, Set < x +} :=
-  RMod@{o x Set Set Set} Int_Ring@{Set Set Set}.
+  RMod@{o Set Set Set} Int_Ring@{Set Set Set}.
 
 Check @Int_Ring@{_ _ _}.
-Fail Definition p454_n24_unc_Z_at_set@{o x b +}
-  (A : RMod@{o x Set Set Set} Int_Ring@{Set Set Set}) :=
+(* N24 (UNIVERSE), now accepted: the witness at a [Set] carrier,
+   previously refused with "Cannot enforce Set = <3> because
+   Set < <5> <= <3>"; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p454_n24_unc_Z_at_set@{o x b +}
+  (A : RMod@{o Set Set Set} Int_Ring@{Set Set Set}) :=
   watts_unconditional_at_Z A.
 
 (* CONTROL: the theorem with the ring's carrier above [Set] and its three
    universes strictly apart. *)
 Definition p454_unc_apart@{a c p o x b s +|
     Set < c, c < o, c < x, p < a, c < a, a <= o, c < s, Set < b, c < b +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
-  (contT : ContinuousFunctor@{_ _ _ _ _ _ _ _ _ s} T) :=
+  (contT : ContinuousFunctor@{_ _ _ _} T) :=
   watts_theorem_unconditional T AF contT.
 
 Fail Definition p454_n25_unc_at_set@{o x b s +}
   (R : RingObject@{Set Set Set})
-  (T : (RMod@{o x Set Set Set} R)^op ⟶ Ab@{b Set})
+  (T : (RMod@{o Set Set Set} R)^op ⟶ Ab@{b Set})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
   (contT : ContinuousFunctor T) :=
@@ -1465,81 +1584,79 @@ Fail Definition p454_n25_unc_at_set@{o x b s +}
 
 (* CONTROL: RMod's second universe x and the target's s apart, in both
    orders. *)
-Definition p454_unc_x_below_s@{a c p o x b s +|
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s, Set < b, c < b,
-    x < s +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
+Definition p454_unc_x_below_s@{a c p o b s +|
+    Set < c, c < o, max(p, c) <= a, a <= o, c < s, c < b +}
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
-  (contT : ContinuousFunctor@{_ _ _ _ _ _ _ _ _ s} T) :=
+  (contT : ContinuousFunctor@{_ _ _ _} T) :=
   watts_theorem_unconditional T AF contT.
 
-Definition p454_unc_s_below_x@{a c p o x b s +|
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s, Set < b, c < b,
-    s < x +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
+Definition p454_unc_s_below_x@{a c p o b s +|
+    Set < c, c < o, max(p, c) <= a, a <= o, c < s, c < b +}
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
-  (contT : ContinuousFunctor@{_ _ _ _ _ _ _ _ _ s} T) :=
+  (contT : ContinuousFunctor@{_ _ _ _} T) :=
   watts_theorem_unconditional T AF contT.
 
 (* CONTROL: [ew_ev_g0] and [ew_t_at], restated. *)
 Example p454_ev_g0@{a c p o x +|
     Set < o, c < o, c < x, p <= a, c <= a, a <= o +}
-  {R : RingObject@{a c p}} {M : obj[RMod@{o x a p c} R]}
+  {R : RingObject@{a c p}} {M : obj[RMod@{o a p c} R]}
   (m : carrier (cmon_setoid M)) :
-  cmon_map (rm_hom (ew_ev@{a c p o x} m)) ew_g0 = m := eq_refl.
+  cmon_map (rm_hom (ew_ev@{a c p o} m)) ew_g0 = m := eq_refl.
 
-Example p454_t_at@{a c p o x s +|
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s +}
-  {R : RingObject@{a c p}} (K : (RMod@{o x a p c} R)^op ⟶ Sets@{c s})
-  (M : obj[RMod@{o x a p c} R]) (x0 : carrier (K M))
+Example p454_t_at@{a c p o s +|
+    Set < c, c < o, max(p, c) <= a, a <= o, c < s +}
+  {R : RingObject@{a c p}} (K : (RMod@{o a p c} R)^op ⟶ Sets@{c s})
+  (M : obj[RMod@{o a p c} R]) (x0 : carrier (K M))
   (m : carrier (cmon_setoid M)) :
   cmon_map (rm_hom (ew_t K M x0)) m
     = cmon_map (rm_hom (ew_inj K (ew_am K M x0 m))) ew_g0 := eq_refl.
 
 (* CONTROL: the value N26 compares with is an element of the fixed
    coproduct, and the object N27 compares with is a module. *)
-Definition p454_cop_zero@{a c p o x s +|
-    Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s +}
-  {R : RingObject@{a c p}} (K : (RMod@{o x a p c} R)^op ⟶ Sets@{c s}) :
+Definition p454_cop_zero@{a c p o s +|
+    Set < c, c < o, max(p, c) <= a, a <= o, c < s +}
+  {R : RingObject@{a c p}} (K : (RMod@{o a p c} R)^op ⟶ Sets@{c s}) :
   carrier (cmon_setoid (ew_Cop K)) :=
   cmon_zero (ew_Cop K).
 
 Definition p454_cop_obj@{a c p o x b s +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s, Set < b, c < b +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c}) :
-  obj[RMod@{o x a p c} R] :=
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c}) :
+  obj[RMod@{o a p c} R] :=
   ew_Cop (Ab_Forget@{b s c} ◯ T).
 
 Check @Sets@{_ _}.
 Fail Example p454_n26_t_at_zero@{a c p o x s +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s +}
-  {R : RingObject@{a c p}} (K : (RMod@{o x a p c} R)^op ⟶ Sets@{c s})
-  (M : obj[RMod@{o x a p c} R]) (x0 : carrier (K M))
+  {R : RingObject@{a c p}} (K : (RMod@{o a p c} R)^op ⟶ Sets@{c s})
+  (M : obj[RMod@{o a p c} R]) (x0 : carrier (K M))
   (m : carrier (cmon_setoid M)) :
   cmon_map (rm_hom (ew_t K M x0)) m = cmon_zero (ew_Cop K) := eq_refl.
 
 (* CONTROL: [watts_theorem_unconditional_obj], restated. *)
 Example p454_unc_obj@{a c p o x b s +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s, Set < b, c < b +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
-  (contT : ContinuousFunctor@{_ _ _ _ _ _ _ _ _ s} T) :
+  (contT : ContinuousFunctor@{_ _ _ _} T) :
   projT1 (watts_theorem_unconditional T AF contT)
     = wab_obj (RModop_continuous_representable (Ab_Forget@{b s c} ◯ T)
                  (continuous_compose contT Ab_Forget_creates_continuous)) :=
   eq_refl.
 
-Check @ContinuousFunctor@{_ _ _ _ _ _ _ _ _ _}.
+Check @ContinuousFunctor@{_ _ _ _}.
 Check @Ab_Forget@{_ _ _}.
 Fail Example p454_n27_unc_obj_is_cop@{a c p o x b s +|
     Set < c, c < o, c < x, p <= a, c <= a, a <= o, c < s, Set < b, c < b +}
-  {R : RingObject@{a c p}} (T : (RMod@{o x a p c} R)^op ⟶ Ab@{b c})
+  {R : RingObject@{a c p}} (T : (RMod@{o a p c} R)^op ⟶ Ab@{b c})
   (AF : @AdditiveFunctor _ _ (AbEnriched_op (RMod_AbEnriched R))
           Ab_AbEnriched T)
-  (contT : ContinuousFunctor@{_ _ _ _ _ _ _ _ _ s} T) :
+  (contT : ContinuousFunctor@{_ _ _ _} T) :
   projT1 (watts_theorem_unconditional T AF contT)
     = ew_Cop (Ab_Forget@{b s c} ◯ T) :=
   eq_refl.

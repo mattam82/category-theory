@@ -280,5 +280,10 @@ End EilenbergMooreComparison.
 (** A functor U is monadic when it has a left adjoint whose Eilenberg–Moore
     comparison functor is an equivalence of categories. *)
 
-Definition Monadic {C D : Category} (U : C ⟶ D) : Type :=
-  ∃ (F : D ⟶ C) (A : F ⊣ U), EquivalenceOfCategories (EM_Comparison A).
+(* The universes are declared: [u] for the proposition, [so] above the homs
+   for the adjunction, [oE] for the algebras and [f] for the equality of the
+   functors on [C]. Inferred, [u] would be the least one. *)
+Definition Monadic@{u so f oC oE h oD | h < so, max(f, oC, oE, h, oD) <= u, max(oC, h) <= f, max(h, oD) <= oE +}
+  {C : Category@{oC h h}} {D : Category@{oD h h}} (U : C ⟶ D) : Type@{u} :=
+  ∃ (F : D ⟶ C) (A : @Adjunction@{oC oD h so Set} _ _ F U),
+    EquivalenceOfCategories@{oE f oC oE h} (EM_Comparison A).

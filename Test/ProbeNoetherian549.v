@@ -50,7 +50,7 @@ Proof.
   exact (unique_property p549_mod2_descent 0%Z).
 Qed.
 
-Context (H : LeftNoetherian Int_Ring).
+Context (H : LeftNoetherian Int_Ring@{Set Set Set}).
 Example p549_kernel_lift :
   ∃! u : Zr ~{C}~> fg_kernel_obj p H, fg_kernel p H ∘ u ≈ d :=
   kernel_desc (projT2 (projT2 (kernel (HasKernels := FGMod_HasKernels H) p)))

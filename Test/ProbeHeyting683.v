@@ -111,16 +111,16 @@ Definition p683_negation_at@{o p q | o <= q, p <= q}
 
 Definition p683_closed_at@{o p q e | o <= q, p <= q, p < e}
   (H : HeytingAlgebra@{o p q}) :
-  @Closed@{o p e} (LatticeCategory H) (Lattice_Cartesian H) := HeytingAlgebra_BiCCC H.
+  @Closed@{o p p e} (LatticeCategory H) (Lattice_Cartesian H) := HeytingAlgebra_BiCCC H.
 
 Definition p683_skeletal_at@{o h e t | o <= t, h <= t, h < e}
   {C : Category@{o h h}} {T : @Terminal C} {I : @Initial C}
-  {P : @Cartesian C} {J : @Cocartesian C} {E : @Closed@{o h e} C P}
+  {P : @Cartesian C} {J : @Cocartesian C} {E : @Closed@{o h h e} C P}
   (thin : Thin@{t o h} C) (anti : Skeletal C) : HeytingAlgebra@{o h t} :=
   BiCCC_thin_HeytingAlgebra thin anti.
 
-Definition p683_subtraction_at@{o p q e | o <= p, p <= q, p < e}
-  (B : BooleanAlgebra@{o p q}) : CoHeytingSubtraction B := Boolean_subtraction@{o p q e} B.
+Definition p683_subtraction_at@{o p q | o <= p, p <= q}
+  (B : BooleanAlgebra@{o p q}) : CoHeytingSubtraction B := Boolean_subtraction@{o p q} B.
 
 (** The skeletal converse uses the discrete object setoid without imposing
     a carrier ceiling. The old one-universe spelling is its diagonal. *)

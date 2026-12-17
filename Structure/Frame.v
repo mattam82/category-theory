@@ -29,8 +29,8 @@ Require Import Category.Adjunction.Continuity.
     [Prop]-valued relation. No inequality is truncated in either direction
     of the criterion. For the converse the join index must contain the
     comprehension: both the carrier and its order witnesses. *)
-Definition LatticeJoins (L : SetoidLattice) :=
-  HasIndexedCoproducts (LatticeCategory L).
+Definition LatticeJoins@{s i t o p} (L : SetoidLattice@{o p max(o,p)}) :=
+  HasIndexedCoproducts@{o s t i p} (LatticeCategory L).
 
 Section Joins.
 Context {L : SetoidLattice}.
@@ -100,9 +100,9 @@ Proof using J L.
 Defined.
 End Joins.
 
-Record Frame (L : SetoidLattice) := {
-  frame_joins : LatticeJoins L;
-  frame_distrib : ∀ {I : Type} (a : carrier L) (f : I → carrier L),
+Record Frame@{i s t o p} (L : SetoidLattice@{o p max(o,p)}) := {
+  frame_joins : LatticeJoins@{s i t o p} L;
+  frame_distrib : ∀ {I : Type@{i}} (a : carrier L) (f : I → carrier L),
     sl_meet L a (lattice_sup frame_joins f) ≈
     lattice_sup frame_joins (fun i => sl_meet L a (f i))
 }.
@@ -170,7 +170,7 @@ End Implication.
 (** The two implications act on the same bounded lattice. The join index
     [i] must contain the admissible factors, but need not dominate [q]. *)
 Lemma hey_frame_implication@{o p q i s t +} (H : HeytingAlgebra@{o p q})
-  (J : LatticeJoins@{s i t o p q} H) (a b : carrier H) :
+  (J : LatticeJoins@{s i t o p} H) (a b : carrier H) :
   hey_impl (complete_heyting_of_frame (frame_of_complete_heyting H J)) a b ≈ hey_impl H a b.
 Proof.
   pose (K := complete_heyting_of_frame (frame_of_complete_heyting H J)).

@@ -477,7 +477,7 @@ Open Scope category_scope.
 Example psh_op_invol (C : Category) : (C^op)^op = C := eq_refl.
 
 Definition Presheaf_Topos@{o h so} (C : Category@{o h h})
-  (UT : Untruncate@{h}) : ElementaryTopos@{so so h} ([C^op, Sets@{h so}]) := {|
+  (UT : Untruncate@{h}) : ElementaryTopos ([C^op, Sets@{h so}]) := {|
   topos_terminal   := Functor_Category_Terminal Sets_Terminal;
   topos_cartesian  := Functor_Category_Cartesian (C^op) Sets Sets_Cartesian;
   topos_pullbacks  := Fun_HasPullbacks@{so h o so h so} Sets_HasPullbacks;

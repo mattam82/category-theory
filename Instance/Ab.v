@@ -121,11 +121,14 @@ Generalizable All Variables.
 (** An abelian group: a commutative monoid with a negation that is a
     left inverse.  The right inverse law follows by commutativity
     ([ab_neg_right] below), so it is not a field. *)
-Record AbObject := {
-  ab_cmon :> CMonObject;
+(* The universes are declared: [p] for the compatibility of the operations
+   with the equality, [c] for the carrier and [e] for its equality. Inferred,
+   the first one would be [max(c, e)]. *)
+Record AbObject@{p c e | max(c, e) <= p} : Type@{max(p, c+1, e+1)} := {
+  ab_cmon :> CMonObject@{p c e};
 
   ab_neg : carrier (cmon_setoid ab_cmon) → carrier (cmon_setoid ab_cmon);
-  ab_neg_respects : Proper (equiv ==> equiv) ab_neg;
+  ab_neg_respects : Proper@{c p} (respectful@{c e c e} equiv equiv) ab_neg;
 
   ab_neg_left : ∀ a, cmon_plus ab_cmon (ab_neg a) a ≈ cmon_zero ab_cmon
 }.
@@ -216,21 +219,24 @@ Qed.
     [Ab@{u p} : Category@{u p p}] with the single new constraint [Set < u]. *)
 Program Definition Ab@{u p} : Category@{u p p} := {|
   obj     := AbObject@{p p p};
-  hom     := AbHom@{p};
-  homset  := fun A B => @CMonHom_Setoid@{p} A B;
-  id      := fun A => @cmon_hom_id@{p} A;
-  compose := fun A B C f g => @cmon_hom_compose@{p} A B C f g;
+  hom     := AbHom@{p p p p};
+  homset  := fun A B => @CMonHom_Setoid@{_ _ p p} A B;
+  id      := fun A => @cmon_hom_id@{p p} A;
+  compose := fun A B C f g => @cmon_hom_compose@{_ _ p p p p} A B C f g;
 
   (* [compose_respects] is inherited from [CMon] literally.  The remaining four
      laws are NOT: they are [Program] obligations, discharged afresh by the
      file-global [Obligation Tactic] (Lib/Tactics.v's [cat_simpl]).  What is
      true is that no new mathematical content is needed -- [Ab]'s homs,
      identities and composition ARE [CMon]'s -- not that nothing is reproved. *)
-  compose_respects := fun A B C => @cmon_hom_compose_respects@{p} A B C
+  compose_respects := fun A B C => @cmon_hom_compose_respects@{_ _ p p p p} A B C
 |}.
 
 (** The forgetful functor to [Sets], through the underlying setoid. *)
-Program Definition Ab_Forget : Ab ⟶ Sets := {|
+(* The universes are declared, in the order of the annotations of the tree:
+   the objects of [Ab], those of [Sets], then the carriers. Inferred, with the
+   universes of rocq-prover/rocq#22721 the carriers would come second. *)
+Program Definition Ab_Forget@{a s c} : Ab@{a c} ⟶ Sets@{c s} := {|
   fobj := fun A => cmon_setoid (ab_cmon A);
   fmap := fun _ _ f => cmon_map f
 |}.

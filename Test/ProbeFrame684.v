@@ -33,7 +33,7 @@ End Bounds.
 (** Index levels may exceed the carrier level. Use the actual existing
     data interfaces on both sides, at that same index. *)
 Definition p684_large_index@{j +| Set < j +} (R : relation bool) :
-  HasAllMeets@{Set _ j _ _} R ↔ HasAllJoins@{Set _ _ j _ _} R :=
+  HasAllMeets@{Set j} R ↔ HasAllJoins@{Set j} R :=
   complete_iff_cocomplete R.
 
 Definition p684_same_category@{a i h r +} {A : Type@{a}} {R : relation A}
@@ -135,12 +135,12 @@ Qed.
     The converse introduces no global ceiling beyond these size conditions. *)
 Definition p684_converse_levels@{o p q i s t | o <= q, p <= q, o <= i, p <= i,
                                                i < s, i <= t, t <= s}
-  {L : SetoidLattice@{o p q}} (F : Frame@{i s t o p q} L) : HeytingAlgebra@{o p q} :=
+  {L : SetoidLattice@{o p q}} (F : Frame@{i s t o p} L) : HeytingAlgebra@{o p q} :=
   complete_heyting_of_frame F.
 
 (** Joins indexed in [Set] suffice here even when the third lattice
     universe is strictly larger. Use the comparison at the original formula. *)
 Example p684_comparison_levels@{q + | Set < q +} (H : HeytingAlgebra@{Set Set q})
-  (J : LatticeJoins@{q Set Set Set Set q} H) (a b : carrier H) :
+  (J : LatticeJoins@{q Set Set Set Set} H) (a b : carrier H) :
   frame_implication (frame_of_complete_heyting H J) a b ≈ hey_impl H a b :=
   hey_frame_implication H J a b.

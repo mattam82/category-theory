@@ -53,7 +53,7 @@ Context {A : Category@{ao h h}} {B : Category@{bo h h}}
 Section Right.
 Context (K : @Complete@{s s h co} C).
 
-Definition complete_local_ran (X : A ⟶ C) : LocalRightKan@{ao h bo h co h _ t t} F X :=
+Definition complete_local_ran (X : A ⟶ C) : LocalRightKan@{ao h h bo h h co h h} F X :=
   @Pointwise_LocalRightKan A B F C X (fun b => K _ _).
 
 Definition complete_right_kan : @RightKan A B F C :=
@@ -78,7 +78,7 @@ End Right.
 Section Left.
 Context (K : @Cocomplete@{s s h co} C).
 
-Definition cocomplete_local_lan (X : A ⟶ C) : LocalLeftKan@{ao h bo h co h _ t t} F X :=
+Definition cocomplete_local_lan (X : A ⟶ C) : LocalLeftKan@{ao h h bo h h co h h} F X :=
   @Pointwise_LocalLeftKan A B F C X (fun b => K _ _).
 
 Definition cocomplete_left_kan : @LeftKan A B F C :=

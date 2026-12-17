@@ -194,11 +194,11 @@ Definition least_iff_empty_lub {A : Type} (R : relation A) (bot : A) :
 
 (* Completeness of the order, in the form the bicompleteness statement
    consumes below. *)
-Definition HasAllMeets {A : Type} (R : relation A) : Type :=
-  ∀ (Ix : Type) (d : Ix → A), { m : A & IsGLB R d m }.
+Definition HasAllMeets@{a i} {A : Type@{a}} (R : relation A) : Type :=
+  ∀ (Ix : Type@{i}) (d : Ix → A), { m : A & IsGLB R d m }.
 
-Definition HasAllJoins {A : Type} (R : relation A) : Type :=
-  HasAllMeets (op_rel R).
+Definition HasAllJoins@{a i} {A : Type@{a}} (R : relation A) : Type :=
+  HasAllMeets@{a i} (op_rel R).
 
 Section Proset_Limits.
 

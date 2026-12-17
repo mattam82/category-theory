@@ -875,7 +875,7 @@ Defined.
 
 (* Part (d), as an equivalence of categories with identity components. *)
 Definition SupLat_EM_equivalence@{o so} :
-  @EquivalenceOfCategories SupLat@{o so}
+  @EquivalenceOfCategories@{so so so so o} SupLat@{o so}
     (@EilenbergMoore@{so so o} Sets@{o so} Powerset_Prop@{o so}
        Powerset_Monad@{o so})
     SupLat_to_EM@{o so}.
@@ -895,12 +895,12 @@ Defined.
    [Equivalence_to_Cat_Iso] would make [iso_from_to] the [symmetry] of the
    unit, which is Theory/Functor.v's opaque [Functor_Setoid_obligation_1]. *)
 Definition SupLat_EM_iso@{o so c} :
-  @Isomorphism Cat@{c so so so o} SupLat@{o so}
+  @Isomorphism Cat@{c so so o} SupLat@{o so}
     (@EilenbergMoore@{so so o} Sets@{o so} Powerset_Prop@{o so}
        Powerset_Monad@{o so}).
 Proof.
   unshelve refine
-    (@Build_Isomorphism Cat@{c so so so o} SupLat@{o so}
+    (@Build_Isomorphism Cat@{c so so o} SupLat@{o so}
        (@EilenbergMoore@{so so o} Sets@{o so} Powerset_Prop@{o so}
           Powerset_Monad@{o so})
        SupLat_to_EM@{o so} EM_to_SupLat@{o so} _ _).
@@ -925,7 +925,7 @@ Example SupLat_EM_iso_from@{o so c} :
 Example EM_to_SupLat_carrier@{o so}
   (x : @EilenbergMoore@{so so o} Sets@{o so} Powerset_Prop@{o so}
          Powerset_Monad@{o so}) :
-  sl_set (fobj[EM_to_SupLat@{o so}] x) = projT1 x := eq_refl.
+  sl_set@{o} (fobj[EM_to_SupLat@{o so}] x) = projT1 x := eq_refl.
 
 Example EM_to_SupLat_sup@{o so}
   (x : @EilenbergMoore@{so so o} Sets@{o so} Powerset_Prop@{o so}
@@ -971,7 +971,7 @@ Example SupLat_EM_rt_alg@{o so}
     = t_alg[projT2 x] := eq_refl.
 
 Example SupLat_EM_rt_set@{o so} (A : SupLatObject@{o}) :
-  sl_set (fobj[EM_to_SupLat@{o so} ◯ SupLat_to_EM@{o so}] A) = sl_set A
+  sl_set@{o} (fobj[EM_to_SupLat@{o so} ◯ SupLat_to_EM@{o so}] A) = sl_set A
   := eq_refl.
 
 Example SupLat_EM_rt_sup@{o so} (A : SupLatObject@{o}) :

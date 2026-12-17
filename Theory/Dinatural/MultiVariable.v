@@ -214,7 +214,8 @@ Definition dinatural_extra (α : @Dinatural C B S T) :
 Proof.
   unshelve refine (@Build_Extranatural _1 _1 C Sets L R
     (fun _ _ x => {| morphism := fun _ => ditransform[α] (x:=x) |}) _ _ _).
-  - intros u v e; reflexivity.
+  (* With the universes of rocq-prover/rocq#22721 the [Proper] hole of the
+     constant maps is filled by typeclass resolution ([reflexive_proper]). *)
   - intros c d a b f u; simpl; now rewrite !fmap_id, id_left, id_right.
   - intros; reflexivity.
   - intros a c x y f u; symmetry; exact (@dinaturality _ _ _ _ α x y f).

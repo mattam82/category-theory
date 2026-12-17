@@ -504,7 +504,7 @@ Defined.
    strictly above homs.  The trailing [+] allows the universes
    [Program]'s obligations mint. *)
 Program Definition indisc_adj_iso@{u u0 u1 co ch +}
-  (C : obj[StrictCat@{u u0 u1 co ch}]) (A : obj[Coq]) :
+  (C : obj[StrictCat@{u u0 co ch}]) (A : obj[Coq]) :
   @Isomorphism Sets
     {| carrier := @hom Coq (StrictCat_Objects C) A
      ; is_setoid := @homset Coq (StrictCat_Objects C) A |}
@@ -866,11 +866,15 @@ Proof. discriminate. Qed.
    hom level [b] declared strictly ABOVE [Set] and the object level [a]
    strictly above [b].  Measured, not asserted. *)
 
+(* With the universes of rocq-prover/rocq#22721 [adjoint_string] has four
+   universes, the middles being [StrictCat_Objects@{u2 u u2}] and
+   [StrictCat_Objects@{u0 u1 u0}]: the first and last universes of each inner
+   category are identified, as in [Disc_Objects_Adjunction], so only the
+   identification of the two middles is checked below, above [Set]. *)
 Section SharedMiddle.
-Universes a b c d.
+Universes b.
 Constraint Set < b.
-Constraint b < a.
-Check adjoint_string@{c a b d a b}.
+Check adjoint_string@{b b b b}.
 End SharedMiddle.
 
 Definition ind_bool_connected : Connected (Indiscrete bool) :=

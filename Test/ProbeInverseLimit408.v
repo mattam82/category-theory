@@ -33,6 +33,11 @@ Open Scope category_scope.
    distinguish conversion (1, 2) from a typing mismatch (3). The former
    universe inconsistency (4) now has a positive witness after #1399.
 
+   CORRECTION (rocq-prover/rocq#22721): negative 4 is accepted since the
+   universes of rocq-prover/rocq#22721 and is no longer under [Fail];
+   four [Fail] commands remain (by [grep -c '^Fail']), the instrument and
+   negatives 1-3.
+
    Every constant a negative names is also named by a passing command
    outside every [Fail], so a rename breaks the probe rather than turning
    a guard vacuously green. *)

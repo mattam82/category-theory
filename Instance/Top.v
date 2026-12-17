@@ -222,14 +222,19 @@ Qed.
 (* Continuity, in its categorical form: the preimage of every open is open.
    The map itself is a [SetoidMorphism], so it already respects the two
    carriers' equalities; continuity is the extra topological condition. *)
-Definition Continuous (X Y : TopSpace)
-           (f : SetoidMorphism (top_carrier X) (top_carrier Y)) : Type :=
-  ∀ U : Y → Type, IsOpen Y U → IsOpen X (fun x => U (f x)).
+(* The universes are declared, as for [ContinuousMorphism] below: inferred,
+   the universe of the property would be the least one, [o+1]. *)
+Definition Continuous@{h o | o < h} (X Y : TopSpace@{o})
+           (f : SetoidMorphism (top_carrier X) (top_carrier Y)) : Type@{h} :=
+  ∀ U : Y → Type@{o}, IsOpen Y U → IsOpen X (fun x => U (f x)).
 
 (* A morphism of [Top]: a setoid map on points that is moreover continuous.
    This wraps [SetoidMorphism] exactly as [SetoidMorphism] wraps a bare
    function in Instance/Sets.v. *)
-Record ContinuousMorphism (X Y : TopSpace) := {
+(* The universes are declared, [h] strictly above the level [o] of the
+   spaces as [Continuous] quantifies over their opens: inferred, the record
+   would land at [o+1] with [o] alone. *)
+Record ContinuousMorphism@{h o | o < h} (X Y : TopSpace@{o}) : Type@{h} := {
   continuous_map :> SetoidMorphism (top_carrier X) (top_carrier Y);
   continuity : Continuous X Y continuous_map
 }.
@@ -296,11 +301,12 @@ Qed.
 
 (* The category of topological spaces and continuous maps.  The category
    laws hold pointwise on the map parts, exactly as in [Sets]; the
-   continuity witnesses play no part because the hom-setoid ignores them. *)
-Program Definition Top : Category := {|
-  obj     := TopSpace;
-  hom     := ContinuousMorphism;
-  homset  := @ContinuousMorphism_Setoid;
+   continuity witnesses play no part because the hom-setoid ignores them.
+   Its universes are declared: the homs and their equalities live at [h]. *)
+Program Definition Top@{h o | o < h +} : Category@{h h h} := {|
+  obj     := TopSpace@{o};
+  hom     := ContinuousMorphism@{h o};
+  homset  := @ContinuousMorphism_Setoid@{o h h};
   id      := @top_id;
   compose := @top_compose;
 
@@ -465,7 +471,8 @@ Definition Point_Top : TopSpace := Discrete_Top unit_setoid_object.
 (* Terminality.  The unique map sends everything to the point; its
    continuity is [open_const], since the preimage of any predicate on a
    single point is a CONSTANT predicate upstairs. *)
-Definition top_one (X : TopSpace) : ContinuousMorphism X Point_Top := {|
+Definition top_one@{h o | o < h +} (X : TopSpace@{o}) :
+  ContinuousMorphism@{h o} X Point_Top@{o} := {|
   continuous_map := const_morphism (top_carrier X) (top_carrier Point_Top) ttt;
   continuity := fun U _ => open_const X (U ttt)
 |}.
@@ -495,8 +502,9 @@ Program Instance Top_Terminal@{o h p} : @Terminal Top@{h o} := {
 
 (* The empty space: carrier [False], every predicate open (vacuously, since
    the discrete condition quantifies over points that do not exist). *)
-Definition Empty_Top : TopSpace :=
-  Discrete_Top {| carrier := False; is_setoid := False_Setoid |}.
+(* The universe [u] is declared, also for the relation of the empty setoid *)
+Definition Empty_Top@{u | +} : TopSpace@{u} :=
+  Discrete_Top ({| carrier := False; is_setoid := False_Setoid |} : SetoidObject@{u u}).
 
 Definition empty_map (X : TopSpace) :
   SetoidMorphism (top_carrier Empty_Top) (top_carrier X).
@@ -919,9 +927,12 @@ Defined.
    as a Σ-type carrying the two chosen opens.  A constructive topologist
    would usually prefer a positive apartness relation; that refinement is
    out of scope here, where the work order asks only for the definition. *)
-Definition IsHausdorff (X : TopSpace) : Type :=
+(* The universes are declared: [h] for the property, [u] and [v] for the
+   two opens, [o] for the space. Inferred, the universe of the property would
+   be [max(o, u+1, v+1)]. *)
+Definition IsHausdorff@{h u v o} (X : TopSpace@{o}) : Type@{h} :=
   ∀ x y : X, ¬ (x ≈ y) →
-    ∃ U : X → Type, ∃ V : X → Type,
+    ∃ U : X → Type@{u}, ∃ V : X → Type@{v},
       ((IsOpen X U ∧ IsOpen X V)
          ∧ (U x ∧ V y)
          ∧ (∀ z : X, U z → V z → False))%type.
@@ -973,14 +984,24 @@ Qed.
    continuous map, so closure under identity and composition is trivial —
    the same shape as [Sheaves_sub] in Theory/Sheaf/Category.v and
    [Models_sub] in Theory/Lawvere/Model.v. *)
-Definition Hausdorff_Subcategory : Subcategory Top :=
-  @Build_Subcategory Top
-    (fun X : Top => IsHausdorff X)
+(* The hom universe [t] of [Top] is its own universe with the universes of
+   rocq-prover/rocq#22721: it was [o+1], an algebraic universe in an invariant
+   position, which the minimization no longer chooses. *)
+Definition Hausdorff_Subcategory@{x o p q t} :
+  Subcategory@{t t max(o,p+1,q+1) x} Top@{t o} :=
+  @Build_Subcategory@{t t max(o,p+1,q+1) x} Top@{t o}
+    (fun X : Top@{t o} => IsHausdorff@{max(o,p+1,q+1) p q o} X)
     (fun _ _ _ _ _ => True)
     (fun _ _ _ _ _ _ _ _ _ _ => I)
     (fun _ _ => I).
 
-Definition HausdorffSpaces : Category := Sub Top Hausdorff_Subcategory.
+(* The hom universe [t] of [Top] is its own universe with the universes of
+   rocq-prover/rocq#22721: it was [o+1], an algebraic universe in an invariant
+   position, which the minimization no longer chooses.  The [+] admits the
+   constraints on the global universes of the standard library. *)
+Definition HausdorffSpaces@{hh o p q t | t <= hh, p <= o +} : Category :=
+  Sub@{t t max(o,p+1,q+1) Set max(t,o,p+1,q+1) hh} Top@{t o}
+    Hausdorff_Subcategory@{Set o p q t}.
 
 Lemma Hausdorff_Full :
   Category.Construction.Subcategory.Full Top Hausdorff_Subcategory.

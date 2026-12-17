@@ -268,7 +268,9 @@ Record ArrowHit (a : @ArrowIx J) {x y : J} (f : x ~{J}~> y) : Type := {
    the enumeration can feed the [Type]-valued [Gen] of
    Structure/Limit/FromProducts.v, which is what the corollary consumes. *)
 
-Record FiniteCategory : Type := {
+(* The universe of the record is declared: inferred, it would be the least one,
+   the maximum of those of [J]. *)
+Record FiniteCategory@{w | +} : Type@{w} := {
   fc_size  : nat;
   fc_arr   : Fin.t fc_size → @ArrowIx J;
   fc_cover : ∀ (x y : J) (f : x ~{J}~> y),
@@ -677,7 +679,7 @@ Definition finitely_cocomplete_of_pushouts_initial {C : Category}
 Definition EmptyShape@{o h} : Category@{o h h} := DiscreteCat@{o h h} False.
 
 Definition EmptyShape_FiniteCategory@{o h u +} :
-  FiniteCategory@{o h u} EmptyShape@{o h} := {|
+  FiniteCategory@{o h h u} EmptyShape@{o h} := {|
   fc_size  := 0;
   fc_arr   := fin0_rect (fun _ => @ArrowIx EmptyShape@{o h});
   fc_cover := fun x => False_rect _ x

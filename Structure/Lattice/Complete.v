@@ -42,7 +42,7 @@ Qed.
     The index of the given operation must fit the carrier of possible
     bounds. It may be strictly larger than that carrier. *)
 Definition all_meets_of_joins@{a j +} {A : Type@{a}} {R : relation A}
-  (J : HasAllJoins@{a _ _ j _ _} R) : HasAllMeets R.
+  (J : HasAllJoins@{a j} R) : HasAllMeets R.
 Proof.
   intros I f. pose (s := J _ (lower_bounds R f)).
   exists (comprehension _ s). destruct s as [m [upper least]].
@@ -50,11 +50,11 @@ Proof.
 Defined.
 
 Definition all_joins_of_meets@{a j +} {A : Type@{a}} {R : relation A}
-  (M : HasAllMeets@{a _ j _ _} R) : HasAllJoins R :=
+  (M : HasAllMeets@{a j} R) : HasAllJoins R :=
   all_meets_of_joins (R:=op_rel R) M.
 
 Definition complete_iff_cocomplete@{a j +} {A : Type@{a}} (R : relation A) :
-  HasAllMeets@{a _ j _ _} R ↔ HasAllJoins@{a _ _ j _ _} R :=
+  HasAllMeets@{a j} R ↔ HasAllJoins@{a j} R :=
   (@all_joins_of_meets A R, @all_meets_of_joins A R).
 
 (** The two round trips preserve the selected value pointwise only up to

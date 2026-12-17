@@ -114,20 +114,20 @@ End ClosureHelperSizes.
 (** The classifier must work above the universe of [fst] and [snd]
     whenever both structured categories do. *)
 Section CoalgebraSizes.
-Universes o h a k.
+Universes o h a.
 Constraint projections.u1 < h.
-Check @PInteriorCoalgebras@{o h a k}.
+Check @PInteriorCoalgebras@{o h a}.
 Check @PClosureAlgebras@{o h a}.
-Check @pint_complement_obj@{o h a k}.
-Check @pcl_complement_obj@{o h a k}.
-Check @pint_complement@{o h a k}.
-Check @pcl_complement@{o h a k}.
-Check @particular_open_zero@{o h a k}.
-Check @particular_open_empty@{o h a k}.
+Check @pint_complement_obj@{o h a}.
+Check @pcl_complement_obj@{o h a}.
+Check @pint_complement@{o h a}.
+Check @pcl_complement@{o h a}.
+Check @particular_open_zero@{o h a}.
+Check @particular_open_empty@{o h a}.
 End CoalgebraSizes.
 
-Example p745_small_homs@{o a k + | Set < o +} (X : PTop@{o}) (em : ∀ P : Prop, P \/ ~ P) :
-  PInteriorCoalgebras@{o Set a k} X ≅[Cat] (PClosureAlgebras@{o Set a} X)^op :=
+Example p745_small_homs@{o a + | Set < o +} (X : PTop@{o}) (em : ∀ P : Prop, P \/ ~ P) :
+  PInteriorCoalgebras@{o Set a} X ≅[Cat] (PClosureAlgebras@{o Set a} X)^op :=
   interior_closure_iso X em.
 
 Example p745_small_space@{u + | Set < u +} (X : PTop@{Set}) (em : ∀ P : Prop, P \/ ~ P)

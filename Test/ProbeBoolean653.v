@@ -65,7 +65,8 @@ Proof.
   unshelve refine (@Build_BooleanHom Two_Boolean P
     (@Build_SetoidMorphism _ (is_setoid (sl_setoid Two_Boolean))
       _ (is_setoid (sl_setoid P)) truth _) _ _ _ _).
-  - intros b c h; change (b = c) in h; destruct h; reflexivity.
+  (* With the universes of rocq-prover/rocq#22721 the [Proper] hole of the
+     constant maps is filled by typeclass resolution ([reflexive_proper]). *)
   - intro x; change (false = true <-> @subset_bot X x).
     rewrite subset_bot_at; intuition discriminate.
   - intro x; change (true = true <-> @subset_top X x).

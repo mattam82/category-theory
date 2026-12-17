@@ -33,8 +33,8 @@ Require Import Category.Instance.Top.Interior.
     The other closure [ncl] is defined by negation; [pclosure_ncl_lem]
     identifies its membership with [pclosure] under excluded middle. *)
 
-Definition PInteriorCoalgebras@{o h a k} (X : PTop@{o}) : Category@{a h h} :=
-  @WCoalgebras@{h o a k} (Subsets@{o h} (pt_carrier X)) _ (pinterior_comonad X).
+Definition PInteriorCoalgebras@{o h a} (X : PTop@{o}) : Category@{a h h} :=
+  @WCoalgebras (Subsets@{o h} (pt_carrier X)) _ (pinterior_comonad X).
 
 Definition PClosureAlgebras@{o h a} (X : PTop@{o}) : Category@{a h h} :=
   @EilenbergMoore (Subsets@{o h} (pt_carrier X)) _ (pclosure_monad X).
@@ -69,8 +69,7 @@ Local Abbreviation Alg := (PClosureAlgebras@{o h a} X).
 Definition pcl_hom {C D : Alg} (i : subset_le (`1 C) (`1 D)) :
   C ~{Alg}~> D := @Build_TAlgebraHom PX _ (pclosure_monad X) _ _ (`2 C) (`2 D) i I.
 
-Universe k.
-Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
+Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a} X).
 
 Definition pint_hom {U V : Coalg} (i : subset_le (`1 U) (`1 V)) :
   U ~{Coalg}~> V := @Build_WCoalgebraHom PX _ (pinterior_comonad X) _ _ (`2 U) (`2 V) i I.

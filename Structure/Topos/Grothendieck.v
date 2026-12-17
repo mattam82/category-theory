@@ -138,7 +138,7 @@ Defined.
 End Whole.
 
 Definition Presheaves_GrothendieckTopos@{i h so + | i <= h, h < so +}
-  (C : Category@{i h h}) : GrothendieckTopos@{i h so _ _ _ _ _ _ _ _}.
+  (C : Category@{i h h}) : GrothendieckTopos@{i h so _ _ _ _ _ _}.
 Proof.
   unshelve refine {| gt_index := C; gt_subcategory := whole (@Presheaves C Sets@{h so});
                      gt_reflection := whole_reflection _;

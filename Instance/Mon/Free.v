@@ -229,7 +229,7 @@ Generalizable All Variables.
    (Test/ProbeWord471.v).  Its universes: [free_mon_hom_iso] and
    [free_mon_sets_adjunction_hom] bind @{o so} and the three further
    levels of [FreeMonSets] (four on Coq 8.19/8.20), with no [Set], the
-   adjunction pinned to [Adjunction@{so o o so o o o o so o so}] as
+   adjunction pinned to [Adjunction@{so so o so so}] as
    Instance/Smgrp.v pins its own.  Issue #1353 records the exit: once
    [ump_universal_arrows] and [free_mon_universal] are transparent, one
    record is kept and W₀ is rebased on it.
@@ -388,7 +388,10 @@ Qed.
     obligations are discharged by transporting reflexivity of [word_eq]
     along them. *)
 
-Definition FreeMonSetsObject (X : SetoidObject) : MonS.
+(* The universes are declared, those of [Sets]: [u0] for the words, [u] above
+   them. *)
+Definition FreeMonSetsObject@{u u0 | u0 < u +} (X : SetoidObject@{u0 u0}) :
+  @obj (@Mon@{u u0 u} Sets@{u0 u} Sets_Product_Monoidal@{u0}).
 Proof.
   unshelve refine
     (mk_mon_obj (WordObj X) Datatypes.nil (@wapp X) _ _ _ _).

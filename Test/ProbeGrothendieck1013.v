@@ -51,7 +51,7 @@ Section Presentation.
 Universes i h so.
 (* Test an arbitrary reflector with index objects strictly smaller than its homs. *)
 Constraint i < h, h < so.
-Context (G : GrothendieckTopos@{i h so _ _ _ _ _ _ _ _}).
+Context (G : GrothendieckTopos@{i h so _ _ _ _ _ _}).
 
 Example p1013_lift_arrow (x y : gt_category G)
   (f : gt_inclusion G x ~> gt_inclusion G y) :

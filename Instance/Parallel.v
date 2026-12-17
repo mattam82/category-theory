@@ -77,7 +77,7 @@ Set Transparent Obligations.
 
 Local Set Warnings "-intuition-auto-with-star".
 
-Program Definition Parallel : Category := {|
+Program Definition Parallel@{u u0} : Category@{u u0 u0} := {|
   obj     := ParObj;
   hom     := fun x y => ∃ b : bool, ParHom b x y;
   (* Any hom that typechecks is valid. *)
@@ -126,8 +126,11 @@ Qed.
 
 Require Import Category.Theory.Functor.
 
-Program Definition APair {C : Category} {x y : C} (f g : x ~> y) :
-  Parallel ⟶ C := {|
+(* The universes are declared: the homs of the walking pair are at the universe
+   [h] of the homs of [C], as limits over it require ([Limit] shares the hom
+   universe of the index and of [C]) *)
+Program Definition APair@{o h p | h <= p +} {C : Category@{o h p}} {x y : C}
+  (f g : x ~> y) : Parallel@{Set h} ⟶ C := {|
   fobj := fun z => match z with
     | ParX => x
     | ParY => y

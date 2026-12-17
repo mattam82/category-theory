@@ -504,15 +504,14 @@ Generalizable All Variables.
 (** ** Part (a): Monad/Morphism.v *)
 
 (* C1: the right factor of [mh_join] is [nat_hcompose θ θ] at x. *)
-Example p468_c1_hcompose@{o h s | h < s +} {C : Category@{o h h}}
+Example p468_c1_hcompose@{o h} {C : Category@{o h h}}
   {T T2 : C ⟶ C} {M : @Monad C T} {M2 : @Monad C T2}
   (θ : MonadHom@{o h} M M2) (x : C) :
-  transform[nat_hcompose@{s o o o h} (mh_transform θ) (mh_transform θ)] x
+  transform[nat_hcompose@{o o o h} (mh_transform θ) (mh_transform θ)] x
     = mh_transform θ (T2 x) ∘ fmap[T] (mh_transform θ x) := eq_refl.
 
 (* C2: the ≈ of [Monads C] is the ≈ of [C, C] on [mh_transform]. *)
-Example p468_c2_equiv@{o h m1 m2 u |
-  h < u, o <= m1, h <= m1, o <= m2, h <= m2 +}
+Example p468_c2_equiv@{o h m1 m2 | o <= m1, h <= m1, o <= m2, h <= m2 +}
   (C : Category@{o h h}) (N N2 : Monads@{o h m1 m2} C)
   (θ φ : N ~{Monads@{o h m1 m2} C}~> N2) :
   @equiv _ (@homset (Monads@{o h m1 m2} C) N N2) θ φ
@@ -526,8 +525,7 @@ Example p468_c3_id_components@{o h m1 m2 |
   mh_transform (@id (Monads@{o h m1 m2} C) N) x = id := eq_refl.
 
 (* C4: the identity of [C, C] has components [fmap[T] id]. *)
-Example p468_c4_fun_id@{o h m1 m2 u |
-  h < u, o <= m1, h <= m1, o <= m2, h <= m2 +}
+Example p468_c4_fun_id@{o h m1 m2 | o <= m1, h <= m1, o <= m2, h <= m2 +}
   (C : Category@{o h h}) (T : C ⟶ C) (x : C) :
   transform[@id (@Fun@{o h o h m1 m2} C C) T] x = fmap[T] id := eq_refl.
 
@@ -582,7 +580,7 @@ Fail Example p468_r18_forget_comp@{o h m1 m2 u |
 Definition p468_c5_book_type@{o h e s | h < s, o <= e, h <= e +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : MonadHom@{o h} M M2) :=
-  @EM_Free@{o h e s} C T M ⟹ mh_EM@{o h e s} θ ◯ @EM_Free@{o h e s} C T2 M2.
+  @EM_Free@{o h e} C T M ⟹ mh_EM@{o h e s} θ ◯ @EM_Free@{o h e} C T2 M2.
 
 (* C6: [mh_EM_free θ] inhabits it. *)
 Definition p468_c6_free_type@{o h e s | h < s, o <= e, h <= e +}
@@ -592,12 +590,12 @@ Definition p468_c6_free_type@{o h e s | h < s, o <= e, h <= e +}
 
 (* R1 *)
 Check @MonadHom@{_ _}.
-Check @EM_Free@{_ _ _ _}.
+Check @EM_Free@{_ _ _}.
 Check @mh_EM@{_ _ _ _}.
 Fail Definition p468_r1_issue_direction@{o h e s | h < s, o <= e, h <= e +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : MonadHom@{o h} M M2) :=
-  @EM_Free@{o h e s} C T2 M2 ⟹ mh_EM@{o h e s} θ ◯ @EM_Free@{o h e s} C T M.
+  @EM_Free@{o h e} C T2 M2 ⟹ mh_EM@{o h e s} θ ◯ @EM_Free@{o h e} C T M.
 
 (* ------------------------------------------------------------------------ *)
 (** ** Part (b): G^T ∘ θ* = G^{T'} *)
@@ -699,19 +697,19 @@ Example p468_c13_free_forget@{o h e s | h < s, o <= e, h <= e +}
 Example p468_c18_transpose_arrow@{o h e s | h < s, o <= e, h <= e +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : MonadHom@{o h} M M2) (x : C) :
-  t_alg_hom[@EM_extend@{o h e s} C T M x
-                 (fobj[mh_EM@{o h e s} θ ◯ @EM_Free@{o h e s} C T2 M2] x)
+  t_alg_hom[@EM_extend@{o h} C T M x
+                 (fobj[mh_EM@{o h e s} θ ◯ @EM_Free@{o h e} C T2 M2] x)
                  (@ret C T2 M2 x)]
     = (@join C T2 M2 x ∘ mh_transform θ (T2 x)) ∘ fmap[T] (@ret C T2 M2 x)
   := eq_refl.
 
 (* R5 *)
-Check @EM_extend@{_ _ _ _}.
+Check @EM_extend@{_ _}.
 Fail Example p468_r5_transpose@{o h e s | h < s, o <= e, h <= e +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : MonadHom@{o h} M M2) (x : C) :
-  t_alg_hom[@EM_extend@{o h e s} C T M x
-                 (fobj[mh_EM@{o h e s} θ ◯ @EM_Free@{o h e s} C T2 M2] x)
+  t_alg_hom[@EM_extend@{o h} C T M x
+                 (fobj[mh_EM@{o h e s} θ ◯ @EM_Free@{o h e} C T2 M2] x)
                  (@ret C T2 M2 x)]
     = mh_transform θ x := eq_refl.
 
@@ -821,10 +819,10 @@ Example p468_c49_em_map@{o h m1 m2 e s u |
 (** ** Monad/Morphism/Monoid.v *)
 
 (* C19: the tensor of [Compose_Monoidal] on (θ, θ), at x. *)
-Example p468_c19_bimap@{o h f s | h < s, o <= f, h <= f +}
+Example p468_c19_bimap@{o h f | max(o, h) <= f +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : MonadHom@{o h} M M2) (x : C) :
-  transform[@bimap _ _ _ (@tensor _ (@Compose_Monoidal@{f s o h} C))
+  transform[@bimap _ _ _ (@tensor _ (@Compose_Monoidal@{f o h} C))
               _ _ _ _ (mh_transform θ) (mh_transform θ)] x
     = mh_transform θ (T2 x) ∘ fmap[T] (mh_transform θ x) := eq_refl.
 
@@ -841,7 +839,7 @@ Example p468_c20_hom_mu_type@{o h f s q |
        (mh_transform θ) (@mu _ _ _ (monad_monoid@{o h f s} M))
      ≈ @compose (@Fun@{o h o h f f} C C) _ _ _
          (@mu _ _ _ (monad_monoid@{o h f s} M2))
-         (@bimap _ _ _ (@tensor _ (@Compose_Monoidal@{f s o h} C))
+         (@bimap _ _ _ (@tensor _ (@Compose_Monoidal@{f o h} C))
             _ _ _ _ (mh_transform θ) (mh_transform θ)))
   := eq_refl.
 
@@ -866,7 +864,7 @@ Example p468_c38_hom_mu_term@{o h f s | h < s, o <= f, h <= f +}
 Example p468_c39_mh_join_term@{o h f s | h < s, o <= f, h <= f +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : T ⟹ T2)
-  (H : @MonoidHom (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f s o h} C)
+  (H : @MonoidHom (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f o h} C)
          T T2 (monad_monoid@{o h f s} M) (monad_monoid@{o h f s} M2) θ)
   (x : C) :
   @mh_join _ _ _ _ _ (monoidhom_mh@{o h f s} θ H) x
@@ -876,7 +874,7 @@ Example p468_c39_mh_join_term@{o h f s | h < s, o <= f, h <= f +}
 Example p468_c53_mh_transform@{o h f s | h < s, o <= f, h <= f +}
   {C : Category@{o h h}} {T T2 : C ⟶ C}
   {M : @Monad C T} {M2 : @Monad C T2} (θ : T ⟹ T2)
-  (H : @MonoidHom (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f s o h} C)
+  (H : @MonoidHom (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f o h} C)
          T T2 (monad_monoid@{o h f s} M) (monad_monoid@{o h f s} M2) θ) :
   mh_transform (monoidhom_mh@{o h f s} θ H) = θ := eq_refl.
 
@@ -909,22 +907,22 @@ Example p468_c21_mon_id_left@{o h m1 f s mo t |
 Example p468_c22_mon_id_right@{o h m1 f s mo t |
   h < s, f < t, o <= m1, h <= m1, o <= f, h <= f, f <= mo +}
   (C : Category@{o h h}) (N : Monads@{o h m1 f} C) (x : C) :
-  transform[projT1 (@id (@Mon@{f f mo t} (@Fun@{o h o h f f} C C)
-                          (@Compose_Monoidal@{f s o h} C))
+  transform[projT1 (@id (@Mon@{f f mo} (@Fun@{o h o h f f} C C)
+                          (@Compose_Monoidal@{f o h} C))
                        (fobj[Monads_Mon@{o h m1 f f s mo t} C] N))] x
     = fmap[projT1 N] (@id C x) := eq_refl.
 
 (* R7 *)
 Check @Monads_Mon@{_ _ _ _ _ _ _ _}.
-Check @Mon@{_ _ _ _}.
-Check @Compose_Monoidal@{_ _ _ _}.
+Check @Mon@{_ _ _}.
+Check @Compose_Monoidal@{_ _ _}.
 Fail Example p468_r7_mon_id@{o h m1 f s mo t |
   h < s, f < t, o <= m1, h <= m1, o <= f, h <= f, f <= mo +}
   (C : Category@{o h h}) (N : Monads@{o h m1 f} C) (x : C) :
   transform[projT1 (fmap[Monads_Mon@{o h m1 f f s mo t} C]
                        (@id (Monads@{o h m1 f} C) N))] x
-    = transform[projT1 (@id (@Mon@{f f mo t} (@Fun@{o h o h f f} C C)
-                               (@Compose_Monoidal@{f s o h} C))
+    = transform[projT1 (@id (@Mon@{f f mo} (@Fun@{o h o h f f} C C)
+                               (@Compose_Monoidal@{f o h} C))
                           (fobj[Monads_Mon@{o h m1 f f s mo t} C] N))] x
   := eq_refl.
 
@@ -968,7 +966,7 @@ Fail Example p468_r8_monad_round@{o h f s | h < s, o <= f, h <= f +}
 (* C25: μ and η of the monoid round trip are N's, at x. *)
 Example p468_c25_monoid_round@{o h f s | h < s, o <= f, h <= f +}
   {C : Category@{o h h}} {T : C ⟶ C}
-  (N : @Monoid (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f s o h} C) T)
+  (N : @Monoid (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f o h} C) T)
   (x : C) :
   (transform[@mu _ _ _ (monad_monoid@{o h f s} (monoid_monad@{o h f s} N))] x,
    transform[@eta _ _ _ (monad_monoid@{o h f s} (monoid_monad@{o h f s} N))] x)
@@ -977,7 +975,7 @@ Example p468_c25_monoid_round@{o h f s | h < s, o <= f, h <= f +}
 (* R9 *)
 Fail Example p468_r9_monoid_round@{o h f s | h < s, o <= f, h <= f +}
   {C : Category@{o h h}} {T : C ⟶ C}
-  (N : @Monoid (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f s o h} C) T) :
+  (N : @Monoid (@Fun@{o h o h f f} C C) (@Compose_Monoidal@{f o h} C) T) :
   monad_monoid@{o h f s} (monoid_monad@{o h f s} N) = N := eq_refl.
 
 (* ------------------------------------------------------------------------ *)
@@ -1159,7 +1157,7 @@ Example p468_c62_sl_carrier@{o so | Set < o, o < so +}
 Example p468_c35_sl_parts@{o so | Set < o, o < so +}
   (x : @EilenbergMoore@{so so o} Sets@{o so}
          (SL_Forget@{o so} ◯ SL_Free@{o so}) SL_induced@{o so}) :
-  (sl_set (fobj[EM_to_SupLat@{o so} ◯ SL_EM_theta@{o so}] x),
+  (sl_set@{o} (fobj[EM_to_SupLat@{o so} ◯ SL_EM_theta@{o so}] x),
    sl_le (fobj[EM_to_SupLat@{o so} ◯ SL_EM_theta@{o so}] x),
    fun S => sl_sup (fobj[EM_to_SupLat@{o so} ◯ SL_EM_theta@{o so}] x) S)
     = (sl_set (fobj[EM_induced_to_SupLat@{o so}] x),
@@ -1311,14 +1309,14 @@ Require Import Category.Theory.Algebra.Monoid.Product.
 Example p468_c40_monoid_route@{o h f s + | h < s, o <= f, h <= f +}
   {C : Category@{o h h}} {T : C ⟶ C} (M : @Monad C T) (x : C) :
   (transform[@mu _ _ _
-     (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f s o h} C) T
+     (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f o h} C) T
         (snd (@Monoid_Monad C T) M))] x,
    transform[@eta _ _ _
-     (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f s o h} C) T
+     (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f o h} C) T
         (snd (@Monoid_Monad C T) M))] x,
    @ret C T (fst (@Monoid_Monad C T)
-     (@MonoidObject_of_Monoid _ (@Compose_Monoidal@{f s o h} C) T
-        (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f s o h} C) T
+     (@MonoidObject_of_Monoid _ (@Compose_Monoidal@{f o h} C) T
+        (@Monoid_of_MonoidObject _ (@Compose_Monoidal@{f o h} C) T
            (snd (@Monoid_Monad C T) M)))) x)
     = (transform[@mu _ _ _ (monad_monoid@{o h f s} M)] x,
        transform[@eta _ _ _ (monad_monoid@{o h f s} M)] x,

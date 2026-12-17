@@ -58,7 +58,8 @@ Definition two_truth_set (p : Pred) : carrier (Powerset_Prop_obj pts).
 Proof.
   refine (@Build_SetoidMorphism X (eq_Setoid X) Prop (is_setoid Powerset_Prop_truth)
     (fun x => p x = TwoY) _).
-  intros x y []; reflexivity.
+  (* With the universes of rocq-prover/rocq#22721 the [Proper] hole is
+     filled by typeclass resolution ([reflexive_proper]). *)
 Defined.
 
 (** Pointwise entailment is exactly the existence of a transformation.

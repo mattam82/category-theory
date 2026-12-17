@@ -120,7 +120,7 @@ End Classes.
 
 (** The source of a representative may be any object of [C], so the
     setoid of members need not live in the hom universe. *)
-Definition Members@{o h i m sm +} {C : Category@{o h h}} (A : Abelian@{o h i} C) :
+Definition Members@{o h m sm +} {C : Category@{o h h}} (A : Abelian@{o h} C) :
   C ⟶ Sets@{m sm}.
 Proof.
   unshelve refine {|

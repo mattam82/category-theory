@@ -100,7 +100,7 @@ Class Functor@{o1 h1 p1 o2 h2 p2}
   fmap {x y : C} (f : x ~> y) : fobj x ~> fobj y;  (* action on morphisms *)
 
   fmap_respects : ∀ x y,                       (* fmap respects ≈ (setoid law) *)
-    Proper@{h2 p2} (respectful
+    Proper@{h2 p2} (respectful@{h1 p1 h2 p2}
                       equiv@{h1 p1} equiv@{h2 p2}) (@fmap x y);
 
   fmap_id {x : C} : fmap (@id C x) ≈ id;       (* functor law: preserves identities *)
@@ -150,7 +150,7 @@ Notation "fmap[ F ]" := (@fmap _ _ F%functor _ _)
    opaque: the setoid takes its relation from the lemma's type, so the
    proof's universe for rewriting need not be a parameter of the setoid.
    Both categories have the same hom level, as in the original instance. *)
-Lemma functor_equiv_equivalence@{f r co do h}
+Lemma functor_equiv_equivalence@{f r co do h | max(co, do, h) <= f, max(co, h) <= r}
   {C : Category@{co h h}} {D : Category@{do h h}} :
   Equivalence@{f r} (fun F G : C ⟶ D =>
     (* Equality of objects in a category is taken to be a natural
@@ -191,7 +191,7 @@ Proof.
     apply e0.
 Qed.
 
-#[export] Instance Functor_Setoid@{f r co do h}
+#[export] Instance Functor_Setoid@{f r co do h | max(co, do, h) <= f, max(co, h) <= r}
   {C : Category@{co h h}} {D : Category@{do h h}} : Setoid@{f r} (C ⟶ D) := {
   setoid_equiv := @functor_equiv_equivalence C D
 }.
@@ -260,8 +260,12 @@ Notation "Id[ C ]" := (@Id C) (at level 0, format "Id[ C ]") : functor_scope.
 
 (* Composition of functors F ◯ G applies G then F on both objects and
    morphisms. It is associative with Id as unit, making Cat a category. *)
-Program Definition Compose {C D E : Category}
-        (F : D ⟶ E) (G : C ⟶ D) : C ⟶ E := {|
+(* The universes are declared, the three categories sharing their homs: those
+   of the objects of [E], [C] and [D], and the homs. Inferred, each category
+   would keep its own universe of homs. *)
+Program Definition Compose@{oE oC oD h}
+  {C : Category@{oC h h}} {D : Category@{oD h h}} {E : Category@{oE h h}}
+  (F : D ⟶ E) (G : C ⟶ D) : C ⟶ E := {|
   fobj := fun x => fobj (fobj x);
   fmap := fun _ _ f => fmap (fmap f)
 |}.
@@ -607,7 +611,9 @@ Proof.
   destruct p. now trivial.
 Defined.
 
-Program Instance Functor_StrictEq_Setoid {C D : Category} : Setoid (C ⟶ D) := {
+(* The universes are declared as those of [Functor_Setoid]. *)
+Program Instance Functor_StrictEq_Setoid@{u u0 oC oD h | max(oC, oD, h) <= u, max(oC, h) <= u0 +}
+  {C : Category@{oC h h}} {D : Category@{oD h h}} : Setoid@{u u0} (C ⟶ D) := {
     equiv := fun F G =>
       { eq_on_obj : ∀ x : C, F x = G x
                   & ∀ (x y : C) (f : x ~> y),

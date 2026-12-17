@@ -9,7 +9,10 @@
     corrections in Adjunction/SpanningArrow.v and Instance/Variety/
     Spanning.v.  Every negative restates a refusal one of those headers
     quotes or describes, and the positive controls restate their claims
-    independently.
+    independently.  CORRECTION (rocq-prover/rocq#22721): N10 was refused
+    only before rocq-prover/rocq#22721; with its universes it is accepted
+    and is no longer a [Fail] command, so the refusal quoted for it below
+    is the earlier state.
 
     THE IMPORT LIST, measured by comparing [Require] lines.  First
     Structure/WellPowered.v's twenty-one lines verbatim and in order; then
@@ -67,12 +70,17 @@
     N10, N14, N20, N21) print there as type mismatches whose two sides
     differ only in their universe instances, with no universe-inconsistency
     clause, and N9 prints as "Case analysis on sort Type is not allowed for
-    inductive definition ex.".
+    inductive definition ex.".  CORRECTION (rocq-prover/rocq#22721): these
+    stripped copies predate rocq-prover/rocq#22721, with whose universes
+    N10 is accepted; they were not re-measured.
 
     KINDS.  Twenty-three refutations, counted as the lines that open with
     the refutation keyword: NAME-ABSENCE (the instrument), UNIVERSE (N1-N8,
     N10, N11, N14-N16, N19-N21), TYPING (N9, N17, N18), CONVERSION (N12,
-    N13) and INSTANCE (N22).
+    N13) and INSTANCE (N22).  CORRECTION (rocq-prover/rocq#22721): N10 is
+    accepted with the universes of rocq-prover/rocq#22721, so the
+    refutations are twenty-two (grep -c '^Fail' of this file), UNIVERSE
+    being N1-N8, N11, N14-N16 and N19-N21.
 
     ** The pin
 
@@ -196,6 +204,10 @@
     same application at [Complete@{h Set h o}], which is accepted, so the
     shape-object slot is exactly what N10 meets.  The second control is the
     route taken, [Complete_HasWidePullbacks comp] at the regime.
+    CORRECTION (rocq-prover/rocq#22721): that refusal is the state before
+    rocq-prover/rocq#22721; with its universes [comp (WideParallel J)] is
+    accepted at [Complete@{h h h o}] with [Set < h], and N10 is no longer a
+    [Fail] command.
 
     N11 (UNIVERSE).  [complete_wide_pullback]'s index must lie at or below
     [Complete]'s shape-object universe; at [J : Type@{o}], applied with the
@@ -479,7 +491,7 @@ Definition p451_trivial_at_sets (X : Sets) : WellPoweredAt X := wp_trivial X.
 (* CONTROL: a copy of [WellPowered] with the pin [w <= h] deleted accepts the
    trivial witness at [Sets], so the pin is what N1 meets. *)
 Definition p451_WellPowered_unpinned@{o h w s t | o <= s, h <= s, h < t +}
-  (C : Category@{o h h}) := ∀ x : C, WellPoweredAt@{w o s h t} x.
+  (C : Category@{o h h}) := ∀ x : C, WellPoweredAt@{w o s h} x.
 
 Definition p451_trivial_unpinned_sets :
   p451_WellPowered_unpinned Sets := fun X => wp_trivial X.
@@ -498,7 +510,7 @@ Fail Definition p451_n1_trivial_at_pin@{o so w s t} :
 
 (* CONTROL: the witness one universe up, per object. *)
 Definition p451_sets_up@{o so | o < so +} (X : SetoidObject@{o o}) :=
-  Sets_WellPoweredAt_up@{o so so} X.
+  Sets_WellPoweredAt_up@{o so} X.
 
 (* CONTROL: at exactly N2's type, the conditional witness. *)
 Definition p451_sets_pinned_untruncate@{o so | o < so, Set < o +}
@@ -518,7 +530,7 @@ Fail Definition p451_n2_sets_up_at_pin@{o so | o < so, Set < o +} :
 
 (* CONTROL: the witness one universe up, per object. *)
 Definition p451_grp_up@{o h | h < o, Set < o +} (G : Grp@{o h}) :=
-  Grp_WellPoweredAt_up@{o o h} G.
+  Grp_WellPoweredAt_up@{h} G.
 
 Check @Grp@{_ _}.
 Fail Definition p451_n3_grp_up_at_pin@{o h | h < o, Set < o +} :
@@ -695,7 +707,10 @@ Definition p451_wide_pullbacks_regime@{o h +| Set < h, h < o +}
 
 Check @Category@{_ _ _}.
 Check @Complete@{_ _ _ _}.
-Fail Definition p451_n10_wideparallel_regime@{o h +| Set < h, h < o +}
+(* N10, now accepted: [comp (WideParallel J)] at [Complete@{h h h o}]
+   with [Set < h].  Previously refused with "Cannot enforce Set = h";
+   accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p451_n10_wideparallel_regime@{o h +| Set < h, h < o +}
   (C : Category@{o h h}) (comp : @Complete@{h h h o} C) (J : Type@{h}) :=
   comp (WideParallel J).
 
@@ -814,11 +829,11 @@ Fail Definition p451_n15_subsets_at_set@{o +| Set < o +}
 
 (* CONTROL: one universe up, the trivial index. *)
 Definition p451_at_trivial@{i o h t | i < o, h < t, h <= o +} :
-  @WellPoweredAt@{o o o h t} AntichainTop@{i o h} None := AntichainTop_trivial.
+  @WellPoweredAt@{o o o h} AntichainTop@{i o h} None := AntichainTop_trivial.
 
 (* CONTROL: at the pin, with [i < h]. *)
 Definition p451_at_up@{i o h s t | i < o, i < h, h < t, o <= s, h <= s +} :
-  @WellPoweredAt@{h o s h t} AntichainTop@{i o h} None :=
+  @WellPoweredAt@{h o s h} AntichainTop@{i o h} None :=
   AntichainTop_WellPoweredAt_up.
 
 (* CONTROL: at N16's universes, the refutation. *)
@@ -827,11 +842,11 @@ Definition p451_at_refuted@{i o h w s t |
   (WP : WellPowered@{o h w s t} AntichainTop@{i o h}) : False :=
   AntichainTop_not_WellPowered WP.
 
-Check @WellPoweredAt@{_ _ _ _ _}.
+Check @WellPoweredAt@{_ _ _ _}.
 Check @AntichainTop@{_ _ _}.
 Fail Definition p451_n16_at_up_low_homs@{i o h s t |
     i < o, h <= i, h < t, o <= s, h <= s +} :
-  @WellPoweredAt@{h o s h t} AntichainTop@{i o h} None :=
+  @WellPoweredAt@{h o s h} AntichainTop@{i o h} None :=
   AntichainTop_WellPoweredAt_up.
 
 (** ** N17, N18 (TYPING), N19 (UNIVERSE): the routes to [Sets] at the pin
@@ -933,11 +948,11 @@ Fail Definition p451_n20_span_svariety {S : UA.OpSignature}
 (* CONTROL: at [Sets] the class from completeness reads back at the
    universes of the direct instance. *)
 Definition p451_sets_hwp_from_complete@{o so +| o < so +} :
-  HasWidePullbacks@{o o so o} Sets@{o so} :=
+  HasWidePullbacks@{o so o} Sets@{o so} :=
   Complete_HasWidePullbacks Sets_Complete.
 
 Definition p451_sets_hwp_direct@{o so +| o < so +} :
-  HasWidePullbacks@{o o so o} Sets@{o so} := Sets_HasWidePullbacks.
+  HasWidePullbacks@{o so o} Sets@{o so} := Sets_HasWidePullbacks.
 
 (* CONTROL: the solution set at [Id[Sets]] over an abstract class. *)
 Definition p451_span_sets_abstract (HWP : HasWidePullbacks Sets)
@@ -953,7 +968,7 @@ Fail Definition p451_n21_span_sets (GP : PreservesWidePullbacks (@Id Sets))
 
 (* FinSet, unconditionally at the pin, with its index read back. *)
 Definition p451_finset_wp@{o h s t u v +| Set < u, h < t, o <= s, h <= s +} :
-  WellPowered@{o h h s t} FinSet@{o h u v} := FinSet_WellPowered.
+  WellPowered@{o h h s t} FinSet@{h o} := FinSet_WellPowered.
 
 Example p451_finset_index (n : FinSet) :
   wp_index (FinSet_WellPowered n) = (Fin.t n → Fin.t 2) := eq_refl.
@@ -993,9 +1008,9 @@ Constraint t < u.
 
 Context (C : Category@{cobj h h}) (D : Category@{dobj h h}) (U : C ⟶ D).
 Context (comp : @Complete@{h h h cobj} C).
-Context (cont : @PreservesImageLimit@{cobj h dobj h u1 h u h} C D U).
+Context (cont : @PreservesImageLimit@{cobj h dobj h u1 u h} C D U).
 Context (G : Cogenerator@{h cobj h} C) (W : WellPowered@{cobj h w s t} C).
-Context (cover : SubobjectCover@{u2 w h u h dobj cobj h} U comp G
+Context (cover : SubobjectCover@{u2 w h h dobj cobj h} U comp G
                    (WellPowered_SubobjectIndex@{cobj h w s t} W)).
 
 Definition p451_saft_direct :=
@@ -1017,7 +1032,7 @@ Constraint u3 <= h.
 Context (comp : @Complete@{h h h cobj} Sets@{h cobj}).
 Context (G : Cogenerator@{h cobj h} Sets@{h cobj}).
 Context (WP : ∀ x : Sets@{h cobj}, SubobjectIndex@{u3 cobj h} x).
-Context (cover : SubobjectCover@{u2 u3 h u h cobj cobj h}
+Context (cover : SubobjectCover@{u2 u3 h h cobj cobj h}
                    (@Id Sets@{h cobj}) comp G WP).
 
 Definition p451_cover_above : False :=
@@ -1036,7 +1051,7 @@ Constraint u3 <= h.
 Context (comp : @Complete@{h h h cobj} Sets@{h cobj}).
 Context (G : Cogenerator@{h cobj h} Sets@{h cobj}).
 Context (WP : ∀ x : Sets@{h cobj}, SubobjectIndex@{u3 cobj h} x).
-Context (cover : SubobjectCover@{u2 u3 h u h cobj cobj h}
+Context (cover : SubobjectCover@{u2 u3 h h cobj cobj h}
                    (@Id Sets@{h cobj}) comp G WP).
 
 Definition p451_cover_below : False :=

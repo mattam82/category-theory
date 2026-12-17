@@ -47,7 +47,7 @@ End Algebra.
     the lattice's proof level beyond what the result type itself requires. *)
 Example p389_algebra_levels@{o p q s | o <= p, p <= q, p < s}
   (B : BooleanAlgebra@{o p q}) :
-  @Closed@{o p s} (LatticeCategory B) (Lattice_Cartesian B) := Boolean_Closed B.
+  @Closed@{o p p s} (LatticeCategory B) (Lattice_Cartesian B) := Boolean_Closed B.
 
 Section Subsets.
 Context {X : SetoidObject}.

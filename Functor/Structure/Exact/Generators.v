@@ -129,7 +129,7 @@ End Generators.
 
 (** The binary discrete shape has just its two identity arrows. *)
 Definition BinaryShape_FiniteCategory@{o h u +} :
-  FiniteCategory@{o h u} (DiscreteCat@{o h h} bool).
+  FiniteCategory@{o h h u} (DiscreteCat@{o h h} bool).
 Proof.
   pose (J := DiscreteCat@{o h h} bool).
   unshelve refine {| fc_size := 2; fc_arr := Vector.nth (Vector.of_list

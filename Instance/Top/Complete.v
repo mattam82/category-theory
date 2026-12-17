@@ -539,8 +539,8 @@ Example pinit_cone_leg (N : Cone (PForget@{o so} ◯ T)) (k : obj[J]) :
 (* Riehl's recipe: a LIMITING cone over the underlying diagram, topologized
    by the initial topology for its legs, is a limiting cone over [T]. *)
 Definition pinit_cone_limiting@{v v1 w w1 +}
-  (N : Cone (PForget@{o so} ◯ T)) (HN : IsLimitCone@{v v1 j o so} N) :
-  IsLimitCone@{w w1 j o so} (pinit_cone N).
+  (N : Cone (PForget@{o so} ◯ T)) (HN : IsLimitCone@{v j o so} N) :
+  IsLimitCone@{w j o so} (pinit_cone N).
 Proof.
   intro M.
   unshelve refine
@@ -678,7 +678,7 @@ Constraint i <= o.
 Context (A : Type@{i}) (X : A → PTop@{o}).
 
 Definition PProd_carrier : SetoidObject@{o o} :=
-  Sets_iprod_obj@{i o o o o} (fun a => pt_carrier (X a)).
+  Sets_iprod_obj@{i o o} (fun a => pt_carrier (X a)).
 
 Definition pprod_leg (a : A) : SetoidMorphism@{o o} PProd_carrier (X a).
 Proof.
@@ -852,7 +852,7 @@ Definition PTop_Complete@{r s o so +| s <= o, o < so, o <= r +} :
    compatible families. *)
 Example PTop_Complete_apex@{s o so +| s <= o, o < so +}
   (J : Category@{s o o}) (T : J ⟶ PTopCat@{o so}) :
-  vertex_obj[@limit_cone _ _ _ (@PTop_Complete@{o s o so _ _} J T)]
+  vertex_obj[@limit_cone _ _ _ (@PTop_Complete@{o s o so} J T)]
     = pinit_top T (Sets_limit_cone (PForget ◯ T)) := eq_refl.
 
 (* By the book's route: products and equalizers, through #416's

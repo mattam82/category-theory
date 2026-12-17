@@ -559,14 +559,14 @@ Defined.
 
 Definition least_of_intersection_all@{o h q +| o <= q, h <= q +}
   {C : Category@{o h h}} {x : C} (w : SubObj x)
-  (Hw : IsIntersection@{o h q} (fun m : SubObj x => m) w) :
+  (Hw : IsIntersection@{o h h q} (fun m : SubObj x => m) w) :
   ∀ v : SubObj x, sub_le w v :=
   inter_le _ _ Hw.
 
 Definition intersection_all_of_least@{o h q +| o <= q, h <= q +}
   {C : Category@{o h h}} {x : C} (w : SubObj x)
   (Hw : ∀ v : SubObj x, sub_le w v) :
-  IsIntersection@{o h q} (fun m : SubObj x => m) w :=
+  IsIntersection@{o h h q} (fun m : SubObj x => m) w :=
   @Build_IsIntersection C x (SubObj x) (fun m : SubObj x => m) w
     Hw (fun v Hv => Hv w).
 
@@ -575,21 +575,21 @@ Definition intersection_all_of_least@{o h q +| o <= q, h <= q +}
 Definition special_initial_object@{o h so q +| h <= so, o <= q, h <= q +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C) (w : SubObj (cogen_prod comp G))
-  (Hw : IsIntersection@{o h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
+  (Hw : IsIntersection@{o h h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
   @Initial C :=
   special_initial_object_least comp G w (least_of_intersection_all w Hw).
 
 Example special_initial_object_obj@{o h so q +| h <= so, o <= q, h <= q +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C) (w : SubObj (cogen_prod comp G))
-  (Hw : IsIntersection@{o h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
+  (Hw : IsIntersection@{o h h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
   @initial_obj C (special_initial_object comp G w Hw) = Subobject.sub_dom w :=
   eq_refl.
 
 Example special_initial_object_zero@{o h so q +| h <= so, o <= q, h <= q +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C) (w : SubObj (cogen_prod comp G))
-  (Hw : IsIntersection@{o h q} (fun m : SubObj (cogen_prod comp G) => m) w)
+  (Hw : IsIntersection@{o h h q} (fun m : SubObj (cogen_prod comp G) => m) w)
   (c : C) :
   @zero C (special_initial_object comp G w Hw) c
     = cogen_pullback_to comp G c
@@ -601,7 +601,7 @@ Definition special_initial_IsInitialObj@{o h so q +|
     h <= so, o <= q, h <= q +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C) (w : SubObj (cogen_prod comp G))
-  (Hw : IsIntersection@{o h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
+  (Hw : IsIntersection@{o h h q} (fun m : SubObj (cogen_prod comp G) => m) w) :
   IsInitialObj (Subobject.sub_dom w) :=
   IsInitialObj_from_Initial (special_initial_object comp G w Hw).
 
@@ -611,10 +611,10 @@ Definition HasClassIntersections@{o h p q s t k |
     o <= s, h <= s, h < t, o <= q, h <= q, p <= q,
     p < k, o <= k, h <= k, q <= k +}
   (C : Category@{o h h}) : Type@{k} :=
-  ∀ (x : C) (P : SubObj@{o h} x → Type@{p}),
+  ∀ (x : C) (P : SubObj@{o h h} x → Type@{p}),
     (∀ m m' : SubObj x, m ≈ m' → P m → P m') →
     { w : SubObj x &
-      IsIntersection@{o h q} (fun k : { m : SubObj x & P m } => `1 k) w }.
+      IsIntersection@{o h h q} (fun k : { m : SubObj x & P m } => `1 k) w }.
 
 (* The book's statement, at the class of all subobjects. *)
 Definition special_initial_object_book@{o h so p q s t k d +|
@@ -624,12 +624,12 @@ Definition special_initial_object_book@{o h so p q s t k d +|
   @Initial C.
 Proof.
   refine (special_initial_object_least comp G
-            (`1 (HI (cogen_prod@{so d so o h} comp G) (fun _ => unit)
+            (`1 (HI (cogen_prod@{so so o h} comp G) (fun _ => unit)
                    (fun _ _ _ t => t)))
             _).
   intro v.
   exact (inter_le _ _
-           (`2 (HI (cogen_prod@{so d so o h} comp G) (fun _ => unit)
+           (`2 (HI (cogen_prod@{so so o h} comp G) (fun _ => unit)
                   (fun _ _ _ t => t)))
            (existT _ v tt)).
 Defined.
@@ -640,7 +640,7 @@ Example special_initial_object_book_obj@{o h so p q s t k d +|
   (G : Cogenerator@{so o h} C) (HI : HasClassIntersections@{o h p q s t k} C) :
   @initial_obj C (special_initial_object_book comp G HI)
     = Subobject.sub_dom
-        (`1 (HI (cogen_prod@{so d so o h} comp G) (fun _ => unit)
+        (`1 (HI (cogen_prod@{so so o h} comp G) (fun _ => unit)
                (fun _ _ _ t => t))) :=
   eq_refl.
 
@@ -661,7 +661,7 @@ Definition special_initial_object_wellpowered@{o h w s t so d +|
   (G : Cogenerator@{so o h} C) : @Initial C :=
   special_initial_object comp G _
     (`2 (wellpowered_complete_intersection_all WP comp
-          (cogen_prod@{so d so o h} comp G))).
+          (cogen_prod@{so so o h} comp G))).
 
 Example special_initial_object_wellpowered_obj@{o h w s t so d +|
     w <= h, h < t, h < d, o <= s, h <= s, h <= so, w <= so +}
@@ -671,7 +671,7 @@ Example special_initial_object_wellpowered_obj@{o h w s t so d +|
   @initial_obj C (special_initial_object_wellpowered WP comp G)
     = Subobject.sub_dom
         (complete_intersection comp
-           (wp_class_family (WP (cogen_prod@{so d so o h} comp G))
+           (wp_class_family (WP (cogen_prod@{so so o h} comp G))
               (fun _ => True))) :=
   eq_refl.
 
@@ -680,7 +680,7 @@ Definition special_initial_object_wellpowered_at@{o h w s t so d +|
     h < t, h < d, o <= s, h <= s, h <= so, w <= so +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C)
-  (W : WellPoweredAt@{w o s h t} (cogen_prod@{so d so o h} comp G)) :
+  (W : WellPoweredAt@{w o s h} (cogen_prod@{so so o h} comp G)) :
   @Initial C.
 Proof.
   refine (special_initial_object_least comp G
@@ -697,7 +697,7 @@ Example special_initial_object_wellpowered_at_obj@{o h w s t so d +|
     h < t, h < d, o <= s, h <= s, h <= so, w <= so +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C)
-  (W : WellPoweredAt@{w o s h t} (cogen_prod@{so d so o h} comp G)) :
+  (W : WellPoweredAt@{w o s h} (cogen_prod@{so so o h} comp G)) :
   @initial_obj C (special_initial_object_wellpowered_at comp G W)
     = Subobject.sub_dom
         (complete_intersection comp (wp_class_family W (fun _ => True))) :=
@@ -739,7 +739,7 @@ Definition wif_of_cogenerator@{o h w s t so d +|
     h < t, h < d, o <= s, h <= s, h <= so +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{so o h} C)
-  (W : WellPoweredAt@{w o s h t} (cogen_prod@{so d so o h} comp G)) :
+  (W : WellPoweredAt@{w o s h} (cogen_prod@{so so o h} comp G)) :
   WeaklyInitialFamily@{w o h} C.
 Proof.
   refine (Build_WeaklyInitialFamily C (wp_index W)
@@ -755,7 +755,7 @@ Definition freyd_of_cogenerator@{o h s t d +|
     h < t, h < d, o <= s, h <= s +}
   {C : Category@{o h h}} (comp : @Complete@{h h h o} C)
   (G : Cogenerator@{h o h} C)
-  (W : WellPoweredAt@{h o s h t} (cogen_prod@{h d h o h} comp G)) :
+  (W : WellPoweredAt@{h o s h} (cogen_prod@{h h o h} comp G)) :
   @Initial C :=
   initial_from_weakly_initial_complete comp (Complete_HasEqualizers comp)
     (wif_of_cogenerator comp G W).
@@ -764,7 +764,7 @@ Definition special_vs_freyd_of_cogenerator@{o h s t d +|
     h < t, h < d, o <= s, h <= s +}
   {C : Category@{o h h}} (comp : @Complete@{h h h o} C)
   (G : Cogenerator@{h o h} C)
-  (W : WellPoweredAt@{h o s h t} (cogen_prod@{h d h o h} comp G)) :
+  (W : WellPoweredAt@{h o s h} (cogen_prod@{h h o h} comp G)) :
   @initial_obj C (special_initial_object_wellpowered_at comp G W)
   ≅ @initial_obj C (freyd_of_cogenerator comp G W) :=
   initial_unique _ _.

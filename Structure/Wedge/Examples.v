@@ -80,7 +80,8 @@ Context (C : Category).
 Proof.
   unshelve refine (@Build_Wedge C Sets (Hom C) (@terminal_obj Sets Sets_Terminal)
     (fun x => {| morphism := fun _ => @id C x |}) _).
-  - intros u v e; reflexivity.
+  (* With the universes of rocq-prover/rocq#22721 the [Proper] hole of the
+     constant maps is filled by typeclass resolution ([reflexive_proper]). *)
   - intros x y f u; simpl; unfold op; now rewrite !id_left, !id_right.
 Defined.
 

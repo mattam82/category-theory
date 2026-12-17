@@ -15,8 +15,13 @@
     N20 and N21 pin as refusals three equations first measured as readbacks
     ([About] printing "r = r2", "h = cr" and "su = pa"), and N17 is the
     refusal a scout measured on an unannotated prototype of its own,
-    restated at an unannotated wrapper of the library constant.  The
-    positive controls restate the files' claims independently.
+    restated at an unannotated wrapper of the library constant.
+    CORRECTION (rocq-prover/rocq#22721): N10, N17, N20, N21 and N27 were
+    refused only before rocq-prover/rocq#22721; with its universes each
+    of those five commands is accepted and is no longer a [Fail] command,
+    so the refusals the paragraphs below quote for them are the earlier
+    state.  The positive controls restate the files' claims
+    independently.
 
     THE IMPORT LIST, measured by comparing [Require] lines.  First
     Adjunction/SAFT/Characterization.v's twenty-two lines verbatim and in
@@ -110,12 +115,24 @@
     N6 and N18 remain conversion refusals, not positional-arity errors.
     No positive-wrapper, binder-instrument or constant census is repeated
     by this stripped-error measurement.
+    CORRECTION (rocq-prover/rocq#22721): this audit, the stripped copies
+    and the binder instruments above predate rocq-prover/rocq#22721.  With
+    its universes N10, N17, N20, N21 and N27 are accepted and have lost
+    their [Fail]; twenty-five [Fail] commands remain (grep -c '^Fail' of
+    this file).  The cross-version error comparisons were not
+    re-measured.
 
     KINDS.  Thirty refutations, counted as the lines that open with the
     refutation keyword: NAME-ABSENCE (the instrument), CONVERSION (N1-N7,
     N18), TYPING (N21), BINDER (N8, whose error is a universe inconsistency
     raised by its own binder, as its binder instrument shows) and UNIVERSE
     (N9-N17, N19, N20, N22-N29): one, eight, one, one and nineteen.
+    CORRECTION (rocq-prover/rocq#22721): twenty-five refutations now,
+    counted the same way: NAME-ABSENCE (the instrument), CONVERSION
+    (N1-N7, N18), BINDER (N8) and UNIVERSE (N9, N11-N16, N19, N22-N26,
+    N28, N29), one, eight, one and fifteen.  N10, N17, N20, N27 (UNIVERSE)
+    and N21 (TYPING) are accepted with the universes of
+    rocq-prover/rocq#22721 and are no longer refutations.
 
     LABELS.  The pins carry the N-numbers of this file; the #453 reviews and
     builders asked for them under other names, recorded here so that the
@@ -250,6 +267,10 @@
     application of [SAFT_thm2] naming the two apart (the shape of N10's
     control), and the first review fold from [SAFT_thm2_initial]'s restated
     body (the shape of N27's).
+    CORRECTION (rocq-prover/rocq#22721): the refusals of N10 and N27
+    quoted above are the state before rocq-prover/rocq#22721; with its
+    universes both are accepted at [r < r2] and are no longer [Fail]
+    commands.
 
     ** Well-poweredness one universe up, at the pin
 
@@ -352,6 +373,10 @@
     A scout measured this refusal on an unannotated prototype of its own
     through [GAFT]; the wrapper here is a different constant, with the same
     kind and the same cause.
+    CORRECTION (rocq-prover/rocq#22721): that refusal is the state before
+    rocq-prover/rocq#22721; with its universes N17 is accepted and is no
+    longer a [Fail] command.  The [About] readback of [p453_unannotated]
+    quoted above was not re-measured.
 
     ** The cover's lift and the corollaries
 
@@ -391,6 +416,9 @@
       G WP J : ∃ L : ([J, C]) ⟶ C, L ⊣ Diagonal J)) F" has type "Colimit@{h
       jo h o} F" while it is expected to have type "Colimit@{cr jo h o} F"
       (universe inconsistency: Cannot enforce h = cr because h < cr).
+    CORRECTION (rocq-prover/rocq#22721): that refusal is the state before
+    rocq-prover/rocq#22721; with its universes N20 is accepted and is no
+    longer a [Fail] command.
 
     N21 (TYPING).  [continuous_Set_functor_representable_iff] carries [su =
     pa] ([About]), [su] the objects of [Sets@{h su}], and
@@ -408,7 +436,9 @@
     cone's [Compose] universe, [su] against [pa] (measured in a scratch file
     carrying the four targets' import list); so this is the same
     identification as N18's, and N21 is not reported as a universe
-    inconsistency.
+    inconsistency.  CORRECTION (rocq-prover/rocq#22721): that refusal is
+    the state before rocq-prover/rocq#22721; with its universes N21 is
+    accepted and is no longer a [Fail] command.  N18 is still refused.
 
     ** Wide pullbacks of subobjects from completeness
 
@@ -572,7 +602,7 @@ Example p453_left_obj@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) (d : D) :
   fobj[`1 (SAFT_wellpowered U comp cont G WP)] d
     = snd (`1 (Subobject.sub_dom
@@ -591,7 +621,7 @@ Example p453_iff_left_obj@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) (d : D) :
   fobj[`1 (snd (SAFT_wellpowered_iff U comp G WP) cont)] d
     = snd (`1 (Subobject.sub_dom
@@ -606,14 +636,14 @@ Example p453_iff_left_obj@{o dobj h so c w s t pk pa +|
 
 Check @Category@{_ _ _}.
 Check @Complete@{_ _ _ _}.
-Check @PreservesImageLimit@{_ _ _ _ _ _ _ _}.
+Check @PreservesImageLimit@{_ _ _ _ _ _ _}.
 Check @Cogenerator@{_ _ _}.
 Check @WellPowered@{_ _ _ _ _}.
 Fail Example p453_n1_obj_is_product@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) (d : D) :
   fobj[`1 (SAFT_wellpowered U comp cont G WP)] d
     = snd (`1 (cogen_prod (Comma_Complete cont comp)
@@ -624,7 +654,7 @@ Fail Example p453_n2_obj_empty_class@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) (d : D) :
   fobj[`1 (SAFT_wellpowered U comp cont G WP)] d
     = snd (`1 (Subobject.sub_dom
@@ -642,7 +672,7 @@ Example p453_thm2_left_obj@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) (d : D) :
@@ -661,7 +691,7 @@ Example p453_iff_thm2_obj@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) (d : D) :
@@ -680,7 +710,7 @@ Fail Example p453_n3_thm2_obj_is_product@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) (d : D) :
@@ -697,7 +727,7 @@ Definition p453_gaft_route@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U } :=
   GAFT_from_initials U (SAFT_comma_initial U comp cont G WP).
@@ -707,7 +737,7 @@ Definition p453_thm2_gaft_route@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) :
@@ -718,7 +748,7 @@ Fail Example p453_n4_gaft_route_obj@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) (d : D) :
   fobj[`1 (p453_gaft_route U comp cont G WP)] d
     = snd (`1 (Subobject.sub_dom
@@ -735,7 +765,7 @@ Fail Example p453_n5_thm2_gaft_route_obj@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) (d : D) :
@@ -755,11 +785,11 @@ Example p453_cover_is_gaft@{o dobj h dp cp w s t pl pa +|
     h < dp, h < cp, w <= h +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) (WP : WellPowered@{o h w s t} C) :
-  SAFT_cover_wp@{o dobj h dp cp w s t pl pa _ _} U comp cont G WP
+  SAFT_cover_wp@{o dobj h dp cp w s t pl pa _} U comp cont G WP
     = GAFT U comp cont
-        (fun d => saft_solution_set_at@{o dobj h h dp cp w s t pl pa h _ _}
+        (fun d => saft_solution_set_at@{o dobj h h dp cp w s t pl pa h _}
                     U comp cont G d
                     (WP (saft_prod@{o dobj h h dp} U comp G d))) :=
   eq_refl.
@@ -769,9 +799,9 @@ Definition p453_cover_iso@{o dobj h dp cp w s t pl pa +|
     h < dp, h < cp, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) (WP : WellPowered@{o h w s t} C) :
-  projT1 (SAFT_cover_wp@{o dobj h dp cp w s t pl pa _ _} U comp cont G WP)
+  projT1 (SAFT_cover_wp@{o dobj h dp cp w s t pl pa _} U comp cont G WP)
     ≈ projT1 (SAFT_wellpowered U comp cont G WP) :=
   SAFT_cover_wp_iso U comp cont G WP.
 
@@ -779,7 +809,7 @@ Fail Example p453_n6_routes_convertible@{o dobj h dp cp w s t pl pa +|
     h < dp, h < cp, w <= h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) (WP : WellPowered@{o h w s t} C) :
   projT1 (SAFT_cover_wp U comp cont G WP)
     = projT1 (SAFT_wellpowered U comp cont G WP) :=
@@ -798,7 +828,7 @@ Fail Example p453_n7_same_product@{o dobj h so dp pk pa +|
     h <= so, h < dp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D) (d : D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{so o h} C) :
   snd (`1 (cogen_prod (Comma_Complete cont comp) (comma_cogenerator U d G)))
     = saft_prod@{o dobj h so dp} U comp G d :=
@@ -812,7 +842,7 @@ Definition p453_small@{o dobj h so c w s t pk pa +|
     h < so, so < o, c < so, w < h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_wellpowered U comp cont G WP.
@@ -824,7 +854,7 @@ Definition p453_small_iff@{o dobj h so c w s t pk pa +|
   (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U }
-    ↔ @PreservesImageLimit@{o h dobj h pk so pa so} C D U :=
+    ↔ @PreservesImageLimit@{o h dobj h pk pa so} C D U :=
   SAFT_wellpowered_iff U comp G WP.
 
 (* CONTROL: [WellPowered]'s [t] and [PreservesImageLimit]'s auxiliary
@@ -833,7 +863,7 @@ Definition p453_t_below_pa@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t, t < pa +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_wellpowered U comp cont G WP.
@@ -842,7 +872,7 @@ Definition p453_pa_below_t@{o dobj h so c w s t pk pa +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t, pa < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_wellpowered U comp cont G WP.
@@ -850,14 +880,14 @@ Definition p453_pa_below_t@{o dobj h so c w s t pk pa +|
 (* INSTRUMENT: the binder's constraints are enforced.  [Complete@{so so h
    o}] declares [h] at or below its first slot, so this is refused
    whatever the body. *)
-Check @Category.Construction.Comma.Limit.PreservesImageLimit@{_ _ _ _ _ _ _ _}.
+Check @Category.Construction.Comma.Limit.PreservesImageLimit@{_ _ _ _ _ _ _}.
 Check @Category.Adjunction.SAFT.Cogenerator@{_ _ _}.
 Check @Category.Structure.WellPowered.WellPowered@{_ _ _ _ _}.
 Fail Definition p453_n8_shapes_below_homs@{o dobj h so c w s t pk pa +|
     so < h, c < so, w < h, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @Category.Construction.Comma.Limit.PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @Category.Construction.Comma.Limit.PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : @Category.Adjunction.SAFT.Cogenerator@{c o h} C)
   (WP : @Category.Structure.WellPowered.WellPowered@{o h w s t} C) :
   { F : D ⟶ C & F ⊣ U } :=
@@ -869,7 +899,7 @@ Definition p453_thm2_small@{o dobj h so c pk pa q r rd pw k +|
     h < so, so < o, c < so, o < q, h < q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) :
@@ -884,7 +914,7 @@ Definition p453_thm2_small_iff@{o dobj h so c pk pa q r rd pw k +|
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C) :
   { F : D ⟶ C & F ⊣ U }
-    ↔ (@PreservesImageLimit@{o h dobj h pk so pa so} C D U
+    ↔ (@PreservesImageLimit@{o h dobj h pk pa so} C D U
        * PreservesWidePullbacks@{o h dobj h pw q r rd} U) :=
   SAFT_iff U comp G HW.
 
@@ -894,7 +924,7 @@ Definition p453_thm2_q_below_r@{o dobj h so c pk pa q r rd pw k +|
     h <= so, c <= so, o <= q, h <= q, q < r, q < rd +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) :
@@ -905,7 +935,7 @@ Fail Definition p453_n9_class_index_small@{o dobj h so c pk pa q r rd pw k +|
     h < so, so < o, c < so, q < o, h < q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r rd} U) :
@@ -918,18 +948,22 @@ Definition p453_thm2_r_le@{o dobj h so c pk pa q r r2 rd pw k +|
     h <= so, c <= so, o <= q, h <= q, r <= r2 +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r2 rd} U) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_thm2 U comp cont G HW HU.
 
-Fail Definition p453_n10_thm2_r_apart@{o dobj h so c pk pa q r r2 rd pw k +|
+(* N10, now accepted: [SAFT_thm2] with [HU]'s C-side wide-pullback
+   universe [r2] declared strictly above [HW]'s [r].  Previously refused
+   at [HU] with "Cannot enforce r = r2 because r < r2"; accepted since
+   the universes of rocq-prover/rocq#22721. *)
+Definition p453_n10_thm2_r_apart@{o dobj h so c pk pa q r r2 rd pw k +|
     h <= so, c <= so, o <= q, h <= q, r < r2 +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r2 rd} U) :
@@ -943,7 +977,7 @@ Definition p453_least_index_at_objects@{o dobj h so c pk pa q r k +|
     h < so, so < o, c < so, o <= q, h < q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C) (d : D) :=
   HW (snd (`1 (cogen_prod (Comma_Complete cont comp)
@@ -956,7 +990,7 @@ Fail Definition p453_n26_least_index_small@{o dobj h so c pk pa q r k +|
     h < so, so < o, c < so, q < o, h < q +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C) (d : D) :=
   HW (snd (`1 (cogen_prod (Comma_Complete cont comp)
@@ -971,7 +1005,7 @@ Definition p453_thm2_initial_r_le@{o dobj h so c pk pa q r r2 rd pw k +|
     h <= so, c <= so, o <= q, h <= q, r <= r2 +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r2 rd} U) (d : D) :
@@ -987,11 +1021,15 @@ Definition p453_thm2_initial_r_le@{o dobj h so c pk pa q r r2 rd pw k +|
        (HU _ _ _ _ (fun k => Subobject.sub_is_monic (`1 k)) _ _
           (wide_pullback_is_pullback (HW _ _ (fun k => `1 k))))).
 
-Fail Definition p453_n27_initial_r_apart@{o dobj h so c pk pa q r r2 rd pw k +|
+(* N27, now accepted: [SAFT_thm2_initial]'s body restated at [r < r2].
+   Previously refused at [wide_pullback_is_pullback] with "Cannot enforce
+   r = r2 because r < r2"; accepted since the universes of
+   rocq-prover/rocq#22721. *)
+Definition p453_n27_initial_r_apart@{o dobj h so c pk pa q r r2 rd pw k +|
     h <= so, c <= so, o <= q, h <= q, r < r2 +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pk so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pk pa so} C D U)
   (G : Cogenerator@{c o h} C)
   (HW : HasSubobjectWidePullbacks@{o h q r k} C)
   (HU : PreservesWidePullbacks@{o h dobj h pw q r2 rd} U) (d : D) :
@@ -1028,7 +1066,7 @@ Definition p453_solution_set_up@{o so +| o < so +} (d : Sets@{o so})
    Structure/WellPowered.v's [wp_trivial], indexed at the objects' [so],
    strictly above the homs [o] ... *)
 Definition p453_sets_wp_trivial@{o so +| o < so +} (d : Sets@{o so}) :
-  WellPoweredAt@{so so so o so} d :=
+  WellPoweredAt@{so so so o} d :=
   wp_trivial d.
 
 (* ... and the cover accepts it too. *)
@@ -1080,7 +1118,7 @@ Definition p453_cover_trivial@{o dobj h so dp cp w s t pl pa +|
     h <= so, h < dp, h < cp, o <= w, h <= w, o <= s, h <= s, h < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D) :=
   saft_cover_at U comp cont G d
     (wp_trivial@{o h w s t} (saft_prod U comp G d)).
@@ -1091,7 +1129,7 @@ Definition p453_cover_wp_trivial_small@{o dobj h dp cp s t pl pa +|
     o <= h, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_cover_wp_at U comp cont G (fun d => wp_trivial (saft_prod U comp G d)).
@@ -1100,7 +1138,7 @@ Fail Definition p453_n14_cover_wp_trivial_large@{o dobj h dp cp s t pl pa +|
     h < o, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) :
   { F : D ⟶ C & F ⊣ U } :=
   SAFT_cover_wp_at U comp cont G (fun d => wp_trivial (saft_prod U comp G d)).
@@ -1111,7 +1149,7 @@ Definition p453_gaft_trivial_small@{o dobj h dp cp pl pa +|
     o <= h, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) :
   { F : D ⟶ C & F ⊣ U } :=
   GAFT U comp cont
@@ -1122,7 +1160,7 @@ Fail Definition p453_n28_gaft_trivial_large@{o dobj h dp cp pl pa +|
     h < o, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{h h h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl h pa h} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa h} C D U)
   (G : Cogenerator@{h o h} C) :
   { F : D ⟶ C & F ⊣ U } :=
   GAFT U comp cont
@@ -1142,7 +1180,7 @@ Definition p453_large_cog@{c o so +| o < so, o < c +} :
 Definition p453_large_cog_abstract@{c o so w s t pk pa +|
     o < so, o < c, w <= o, so <= s, o <= s, o < t +}
   (comp : @Complete@{c c o so} Sets@{o so})
-  (cont : @PreservesImageLimit@{so o so o pk c pa c} Sets@{o so} Sets@{o so}
+  (cont : @PreservesImageLimit@{so o so o pk pa c} Sets@{o so} Sets@{o so}
             (@Id Sets@{o so}))
   (WP : WellPowered@{so o w s t} Sets@{o so}) :
   { F : Sets@{o so} ⟶ Sets@{o so} & F ⊣ @Id Sets@{o so} } :=
@@ -1194,7 +1232,10 @@ Definition p453_unannotated_hom_index@{j o +| j < o +} :
 
 Check @Indiscrete@{_ _ _}.
 Check @Indiscrete_WellPowered@{_ _ _ _ _}.
-Fail Definition p453_n17_unannotated_set_index@{j o +| j < o +} :
+(* N17, now accepted: the unannotated wrapper at the index [Set].
+   Previously refused with "Cannot enforce Set = j"; accepted since the
+   universes of rocq-prover/rocq#22721. *)
+Definition p453_n17_unannotated_set_index@{j o +| j < o +} :
   { F : Indiscrete@{o j j} Type@{j} ⟶ Indiscrete@{o j j} Type@{j}
     & F ⊣ @Id (Indiscrete@{o j j} Type@{j}) } :=
   p453_unannotated (@Id (Indiscrete@{o j j} Type@{j}))
@@ -1210,19 +1251,19 @@ Definition p453_lift_at_pa@{o dobj h so dp cp pl pa +|
     h <= so, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D) (c : C) (h : d ~> U c) :
   d ~> U (Subobject.sub_dom
            (saft_sub@{o dobj h so dp cp _} U comp G d c h)) :=
-  unique_obj (cont _ _ _ (saft_pb_cone@{o dobj h so dp cp pl pa so pa _}
+  unique_obj (cont _ _ _ (saft_pb_cone@{o dobj h so dp cp pl pa so pa}
                             U comp cont G d c h)).
 
-Check @saft_pb_cone@{_ _ _ _ _ _ _ _ _ _ _}.
+Check @saft_pb_cone@{_ _ _ _ _ _ _ _ _ _}.
 Fail Definition p453_n18_lift_at_pc@{o dobj h so dp cp pl pa pc +|
     h <= so, h < dp, h < cp, h < pc, pa < pc +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D) (c : C) (h : d ~> U c) :
   d ~> U (Subobject.sub_dom
            (saft_sub U comp G d c h)) :=
@@ -1264,12 +1305,16 @@ Definition p453_cocomplete_cr_le@{o h so c w s t jo fo fa cr +|
   fun J F => Diagonal_left_adjoint_HasColimits
                (projT2 (saft_colim C comp G WP J
                         : { L : @Fun@{jo h o h fo h} J C ⟶ C
-                          & L ⊣ @Diagonal@{fo h jo o fa h} C J })) F.
+                          & L ⊣ @Diagonal@{o jo h _} C J })) F.
 
 Check @Cocomplete@{_ _ _ _}.
 Check @Fun@{_ _ _ _ _ _}.
-Check @Diagonal@{_ _ _ _ _ _}.
-Fail Definition p453_n20_cocomplete_cr_above@{o h so c w s t jo fo fa cr +|
+Check @Diagonal@{_ _ _ _}.
+(* N20, now accepted: [saft_cocomplete]'s body with the colimit-datum
+   universe [cr] strictly above the homs.  Previously refused with
+   "Cannot enforce h = cr because h < cr"; accepted since the universes
+   of rocq-prover/rocq#22721. *)
+Definition p453_n20_cocomplete_cr_above@{o h so c w s t jo fo fa cr +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t, jo <= h,
     o <= fo, h <= fo, h < fa, h < cr, jo <= cr +}
   {C : Category@{o h h}} (comp : @Complete@{so so h o} C)
@@ -1278,17 +1323,17 @@ Fail Definition p453_n20_cocomplete_cr_above@{o h so c w s t jo fo fa cr +|
   fun J F => Diagonal_left_adjoint_HasColimits
                (projT2 (saft_colim C comp G WP J
                         : { L : @Fun@{jo h o h fo h} J C ⟶ C
-                          & L ⊣ @Diagonal@{fo h jo o fa h} C J })) F.
+                          & L ⊣ @Diagonal@{o jo h _} C J })) F.
 
 (* CONTROL: the representability corollary with [PreservesImageLimit]'s
    auxiliary [pa] strictly below the objects [su] of [Sets@{h su}]. *)
-Definition p453_repr_pa_below_su@{o h so c w s t su pl pa ra rt +|
-    h <= so, c <= so, w <= h, o <= s, h <= s, h < t, h < su, pa < su +}
+Definition p453_repr_pa_below_su@{o h so c w s t su pl pa +|
+    max(h, c) <= so, w <= h, max(o, h) <= s, h < t, max(h, pa) < su +}
   {C : Category@{o h h}} (K : C ⟶ Sets@{h su})
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h su h pl so pa so} C Sets@{h su} K)
+  (cont : @PreservesImageLimit@{o h su h pl pa so} C Sets@{h su} K)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
-  Representable@{ra rt su o h} K :=
+  Representable@{o h _} K :=
   continuous_Set_functor_representable K comp cont G WP.
 
 (* CONTROL: its biconditional with [pa] declared at or below [su]. *)
@@ -1297,18 +1342,21 @@ Definition p453_repr_iff_pa_le_su@{o h so c w s t su pl pa ra rt +|
   {C : Category@{o h h}} (K : C ⟶ Sets@{h su})
   (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
-  Representable@{ra rt su o h} K
-    ↔ @PreservesImageLimit@{o h su h pl so pa so} C Sets@{h su} K :=
+  Representable@{o h _} K
+    ↔ @PreservesImageLimit@{o h su h pl pa so} C Sets@{h su} K :=
   continuous_Set_functor_representable_iff K comp G WP.
 
-Check @Representable@{_ _ _ _ _}.
-Fail Definition p453_n21_repr_iff_pa_below_su@{o h so c w s t su pl pa ra rt +|
+Check @Representable@{_ _ _}.
+(* N21, now accepted: the biconditional at [pa < su].  Previously refused
+   as a type mismatch in [PreservesImageLimit]'s seventh universe alone;
+   accepted since the universes of rocq-prover/rocq#22721. *)
+Definition p453_n21_repr_iff_pa_below_su@{o h so c w s t su pl pa ra rt +|
     h <= so, c <= so, w <= h, o <= s, h <= s, h < t, h < su, pa < su +}
   {C : Category@{o h h}} (K : C ⟶ Sets@{h su})
   (comp : @Complete@{so so h o} C)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
-  Representable@{ra rt su o h} K
-    ↔ @PreservesImageLimit@{o h su h pl so pa so} C Sets@{h su} K :=
+  Representable@{o h _} K
+    ↔ @PreservesImageLimit@{o h su h pl pa so} C Sets@{h su} K :=
   continuous_Set_functor_representable_iff K comp G WP.
 
 (** ** N22-N24 (UNIVERSE): wide pullbacks of subobjects from completeness *)
@@ -1431,15 +1479,15 @@ Fail Definition p453_n29_setsop_gaft_up@{o so +| o < so +} :
 
 (* The representing object is the left adjoint at the singleton
    ([continuous_Set_functor_representable_obj], restated). *)
-Example p453_repr_obj@{o h so c w s t su pl pa ra rt +|
-    h <= so, c <= so, w <= h, o <= s, h <= s, h < t, h < su +}
+Example p453_repr_obj@{o h so c w s t su pl pa +|
+    max(h, c) <= so, w <= h, max(o, h) <= s, h < t, h < su +}
   {C : Category@{o h h}} (K : C ⟶ Sets@{h su})
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h su h pl so pa so} C Sets@{h su} K)
+  (cont : @PreservesImageLimit@{o h su h pl pa so} C Sets@{h su} K)
   (G : Cogenerator@{c o h} C) (WP : WellPowered@{o h w s t} C) :
   @repr_obj C K
     (continuous_Set_functor_representable K comp cont G WP
-       : Representable@{ra rt su o h} K)
+       : Representable@{o h _} K)
     = fobj[projT1 (SAFT_wellpowered K comp cont G WP)] SetsOne :=
   eq_refl.
 
@@ -1449,11 +1497,11 @@ Example p453_cover_index@{o dobj h so dp cp w s t pl pa +|
     h <= so, h < dp, h < cp +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D)
-  (W : WellPoweredAt@{w o s h t} (saft_prod@{o dobj h so dp} U comp G d))
+  (W : WellPoweredAt@{w o s h} (saft_prod@{o dobj h so dp} U comp G d))
   (c : C) (h : d ~> U c) :
-  projT1 (saft_cover_at@{o dobj h so dp cp w s t pl pa _ _}
+  projT1 (saft_cover_at@{o dobj h so dp cp w s t pl pa _}
             U comp cont G d W c h)
     = wp_from W (saft_sub@{o dobj h so dp cp _} U comp G d c h) :=
   eq_refl.
@@ -1464,19 +1512,19 @@ Definition p453_cover_t_below_pa@{o dobj h so dp cp w s t pl pa +|
     h <= so, h < dp, h < cp, o <= s, h <= s, h < t, t < pa +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D)
-  (W : WellPoweredAt@{w o s h t} (saft_prod@{o dobj h so dp} U comp G d)) :=
-  saft_cover_at@{o dobj h so dp cp w s t pl pa _ _} U comp cont G d W.
+  (W : WellPoweredAt@{w o s h} (saft_prod@{o dobj h so dp} U comp G d)) :=
+  saft_cover_at@{o dobj h so dp cp w s t pl pa _} U comp cont G d W.
 
 Definition p453_cover_pa_below_t@{o dobj h so dp cp w s t pl pa +|
     h <= so, h < dp, h < cp, o <= s, h <= s, h < t, pa < t +}
   {C : Category@{o h h}} {D : Category@{dobj h h}} (U : C ⟶ D)
   (comp : @Complete@{so so h o} C)
-  (cont : @PreservesImageLimit@{o h dobj h pl so pa so} C D U)
+  (cont : @PreservesImageLimit@{o h dobj h pl pa so} C D U)
   (G : Cogenerator@{so o h} C) (d : D)
-  (W : WellPoweredAt@{w o s h t} (saft_prod@{o dobj h so dp} U comp G d)) :=
-  saft_cover_at@{o dobj h so dp cp w s t pl pa _ _} U comp cont G d W.
+  (W : WellPoweredAt@{w o s h} (saft_prod@{o dobj h so dp} U comp G d)) :=
+  saft_cover_at@{o dobj h so dp cp w s t pl pa _} U comp cont G d W.
 
 (* At one tuple at [Id[Sets]] under [Untruncate], the reshaped covering
    datum holds at every object and the old one is refuted. *)

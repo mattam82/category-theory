@@ -255,14 +255,13 @@ Generalizable All Variables.
    Instance/Mod.v's [RMod] (u3 < u0, u1 <= u); c <= a and p <= a, [RingObject]
    (u0 <= u, u1 <= u); c < t and s < t, Structure/Limit/Creation.v's
    [CreatesAllColimits] (u7 < u, u5 < u); the l chain,
-   Structure/Limit/Preservation.v's [IsLimitCone].  Two donors carry levels
-   outside their statements, and each such level is pinned:
-   [cone_leg_coh@{u u0 u1 u2 u3 u4}]'s u3, which neither its type nor its
-   block mentions, and [terminal_Colimit@{u u0 u1 u2 u3 u4}]'s u4, bounded
-   only from below.  Made a placeholder in a copy of the whole file, each is
-   refused with "Universe ... is unbound"; [cone_leg_coh]'s u4, also bounded
-   only from below, compiles as a placeholder and is written c with the rest
-   ([cone_leg_coh@{j c o c c c}], [terminal_Colimit@{j c o c l0 l}]).  The
+   Structure/Limit/Preservation.v's [IsLimitCone].  One donor carries a
+   level outside its statement, and that level is pinned:
+   [terminal_Colimit@{u u0 u1 u2 u3 u4}]'s u4, bounded only from below.
+   Made a placeholder in a copy of the whole file, it is refused with
+   "Universe ... is unbound"; [cone_leg_coh@{u u0 u1 u2 u3}]'s u3, also
+   bounded only from below, compiles as a placeholder and is written c with
+   the rest ([cone_leg_coh@{j c o c c}], [terminal_Colimit@{j c o c l0 l}]).  The
    stdlib caps are inherited, each placed by [About] on every constant of its
    donor's dependency cone, as [Print All Dependencies] lists it, at its
    topmost carrier: compose and ID on Instance/Sets.v's
@@ -317,7 +316,7 @@ Proof.
        (fun i => v ∘[Ab@{o c}] cone_leg N i) _)).
   - intros x y f m; simpl.
     exact (proper_morphism (cmon_map v) _ _
-             (cone_leg_coh@{j c o c c c} N f m)).
+             (cone_leg_coh@{j c o c c} N f m)).
   - transitivity (unique_obj (HN P)).
     + symmetry. apply (uniqueness (HN P)).
       intros i m. exact (H i m).
@@ -347,7 +346,7 @@ Proof.
                   (cmon_map (rm_hom (fmap[K] f)) (rm_smul (K y) r m))).
   - apply (proper_morphism (cmon_map (cone_leg N x))).
     symmetry. exact (rm_map_smul (fmap[K] f) r m).
-  - exact (cone_leg_coh@{j c o c c c} N f (rm_smul (K y) r m)).
+  - exact (cone_leg_coh@{j c o c c} N f (rm_smul (K y) r m)).
 Defined.
 
 Definition mcol_smul_map@{a c p o x j l l0} {R : RingObject@{a c p}}
@@ -489,7 +488,7 @@ Proof.
     (@Build_Cone (J^op) ((RMod@{o x a p c} R)^op) (K^op) (ColimMod N HN)
        (@Build_ACone (J^op) ((RMod@{o x a p c} R)^op) (ColimMod N HN)
           (K^op) (mcol_hom N HN) _)).
-  intros x y f m. exact (cone_leg_coh@{j c o c c c} N f m).
+  intros x y f m. exact (cone_leg_coh@{j c o c c} N f m).
 Defined.
 
 (** ** Reflection, and the created cocone is colimiting *)

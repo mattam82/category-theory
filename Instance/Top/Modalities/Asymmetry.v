@@ -73,10 +73,10 @@ Definition particular_open_zero : Coalg :=
   (singleton zero; of_open (fun _ _ => proj2 (particular_singleton_at zero zero) eq_refl)).
 
 Definition particular_open_empty : Coalg :=
-  let empty := @subset_bot@{o h h} (pt_carrier X) in
+  let empty := @subset_bot@{o h} (pt_carrier X) in
   let (_, of_open) := pint_coalgebra_iff_open@{o h h} X empty in
   (empty; of_open
-    (fun x b => False_ind _ (proj1 (@subset_bot_at@{o h h} (pt_carrier X) x) b))).
+    (fun x b => False_ind _ (proj1 (@subset_bot_at@{o h} (pt_carrier X) x) b))).
 
 (** If U does not lie below V, it cannot omit 0: that would make it
     empty. Keeping this doubly negated avoids an appeal to excluded middle. *)
